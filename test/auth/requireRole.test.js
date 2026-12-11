@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const { after, before, test } = require("node:test");
 const express = require("express");
 const jwt = require("jsonwebtoken");
+const errorMiddleware = require("../../src/middleware/error.middleware");
 const { createRequireAuth, requireRole } = require("../../src/middleware/requireAuth");
 
 const jwtSecret = "test-secret-for-roles";
@@ -14,8 +15,14 @@ before(async () => {
     "/admin",
     createRequireAuth(jwtSecret),
     requireRole("admin"),
-    (req, res) => res.status(200).json({ message: "Admin access granted." }),
+    (req, res) =>
+      res.status(200).json({
+        success: true,
+        message: "Admin access granted.",
+        data: {},
+      }),
   );
+  app.use(errorMiddleware);
   server = app.listen(0);
   await new Promise((resolve) => server.once("listening", resolve));
   baseUrl = `http://127.0.0.1:${server.address().port}`;
@@ -37,7 +44,9 @@ test("allows admins and denies authenticated non-admin users", async () => {
   const userBody = await userResponse.json();
 
   assert.equal(userResponse.status, 403);
+  assert.equal(userBody.success, false);
   assert.equal(userBody.message, "Insufficient permissions.");
+  assert.deepEqual(userBody.errors, []);
 
   const adminToken = jwt.sign({ sub: "admin-1", role: "admin" }, jwtSecret);
   const adminResponse = await fetch(`${baseUrl}/admin`, {

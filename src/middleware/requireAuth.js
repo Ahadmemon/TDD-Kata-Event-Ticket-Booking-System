@@ -1,4 +1,5 @@
 const jwt = require("jsonwebtoken");
+const ApiError = require("../utils/ApiError");
 
 function createRequireAuth(jwtSecret) {
   if (typeof jwtSecret !== "string" || !jwtSecret) {
@@ -10,7 +11,7 @@ function createRequireAuth(jwtSecret) {
     const match = authorization.match(/^Bearer\s+(\S+)$/i);
 
     if (!match) {
-      return res.status(401).json({ message: "Authentication required." });
+      return next(new ApiError(401, "Authentication required."));
     }
 
     let claims;
@@ -18,14 +19,14 @@ function createRequireAuth(jwtSecret) {
       claims = jwt.verify(match[1], jwtSecret);
     } catch (error) {
       if (error instanceof jwt.JsonWebTokenError) {
-        return res.status(401).json({ message: "Invalid or expired token." });
+        return next(new ApiError(401, "Invalid or expired token."));
       }
 
       return next(error);
     }
 
     if (typeof claims !== "object" || claims === null || typeof claims.sub !== "string") {
-      return res.status(401).json({ message: "Invalid or expired token." });
+      return next(new ApiError(401, "Invalid or expired token."));
     }
 
     req.auth = {
@@ -43,11 +44,11 @@ function requireRole(...allowedRoles) {
 
   return function authorizeRole(req, res, next) {
     if (!req.auth) {
-      return res.status(401).json({ message: "Authentication required." });
+      return next(new ApiError(401, "Authentication required."));
     }
 
     if (!allowedRoles.includes(req.auth.role)) {
-      return res.status(403).json({ message: "Insufficient permissions." });
+      return next(new ApiError(403, "Insufficient permissions."));
     }
 
     return next();

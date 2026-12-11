@@ -1,0 +1,1563 @@
+$ git status --short; git log -3 --oneline; git branch --show-current; git check-ignore -v .env; test -f .env && echo ".env present (contents not displayed)" || echo ".env absent"
+ M app.js
+?? terminal-commands.log
+bcfb755 feat: add authentication backend
+main
+.gitignore:2:.env	.env
+.env absent
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 1 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 38.413875
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 2 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 3.927375
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 3 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 263.585166
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 4 - rejects an email that is already registered
+  ---
+  duration_ms: 2.43175
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 5 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 2.052833
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 6 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.673042
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 7 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.78125
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 8 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.69525
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 9 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 29.570125
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 10 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 6.657334
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 11 - rejects a token signed with a different secret
+  ---
+  duration_ms: 3.220833
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 12 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 34.724333
+  type: 'test'
+  ...
+# ◇ injected env (0) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 13 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.506417
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 680.352291
+
+$ find src test -name "*.js" -print0 | xargs -0 -n1 node --check; node --check app.js
+JavaScript syntax checks passed.
+
+$ git diff --check
+Whitespace check passed.
+$ git status --short; test ! -f .env; rg -l "mongodb\+srv://" app.js src test
+ M .env.example
+ M README.md
+ M app.js
+ M src/server.js
+?? terminal-commands.log
+?? test/auth/startup.test.js
+.env absent; no credentials stored locally
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 1 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 38.112875
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 2 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 3.845209
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 3 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 284.543875
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 4 - rejects an email that is already registered
+  ---
+  duration_ms: 3.014375
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 5 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 1.858541
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 6 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.861
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 7 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.565208
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 8 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.784875
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 9 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 28.029042
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 10 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 4.561291
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 11 - rejects a token signed with a different secret
+  ---
+  duration_ms: 2.459334
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 12 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 31.985583
+  type: 'test'
+  ...
+# ◇ injected env (0) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 13 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.507083
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 630.137208
+
+$ npm pkg get main scripts
+{
+  "main": "src/app.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  }
+}
+
+$ find src test -name "*.js" -print0 | xargs -0 -n1 node --check; git diff --check
+Syntax and whitespace checks passed.
+
+$ find . -maxdepth 2 -name app.js -not -path "./node_modules/*"; git status --short
+./src/app.js
+ M .env.example
+ M README.md
+ D app.js
+ M package.json
+ M src/server.js
+?? terminal-commands.log
+?? test/auth/startup.test.js
+$ git status --short; find src test -maxdepth 4 -type f -print | sort
+ M .env.example
+ M README.md
+ D app.js
+ M package.json
+ M src/server.js
+?? terminal-commands.log
+?? test/auth/startup.test.js
+src/app.js
+src/config/database.js
+src/controllers/authController.js
+src/middleware/requireAuth.js
+src/models/User.js
+src/routes/authRoutes.js
+src/server.js
+test/auth/login.test.js
+test/auth/register.test.js
+test/auth/requireAuth.test.js
+test/auth/requireRole.test.js
+test/auth/startup.test.js
+
+$ npm pkg get scripts dependencies
+{
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4"
+  }
+}
+
+$ npm test (expected red before response/error refactor)
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: logs in a user with valid credentials and returns a JWT
+not ok 1 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 45.328667
+  type: 'test'
+  location: '<local-path>/test/auth/login.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/login.test.js:52:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+not ok 2 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 4.438667
+  type: 'test'
+  location: '<local-path>/test/auth/login.test.js:60:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/login.test.js:69:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+not ok 3 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 266.488041
+  type: 'test'
+  location: '<local-path>/test/auth/register.test.js:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/register.test.js:46:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: rejects an email that is already registered
+not ok 4 - rejects an email that is already registered
+  ---
+  duration_ms: 2.755667
+  type: 'test'
+  location: '<local-path>/test/auth/register.test.js:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/register.test.js:75:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: rejects invalid registration details without creating a user
+not ok 5 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 2.23975
+  type: 'test'
+  location: '<local-path>/test/auth/register.test.js:81:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/register.test.js:92:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: returns a client error for malformed JSON
+not ok 6 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.516208
+  type: 'test'
+  location: '<local-path>/test/auth/register.test.js:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/register.test.js:107:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: returns a validation error when the request body is missing
+not ok 7 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 2.210125
+  type: 'test'
+  location: '<local-path>/test/auth/register.test.js:112:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/register.test.js:120:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: returns a validation error when the JSON body is null
+not ok 8 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 2.096417
+  type: 'test'
+  location: '<local-path>/test/auth/register.test.js:125:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/register.test.js:134:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# node:internal/modules/cjs/loader:1368
+#   throw err;
+#   ^
+# Error: Cannot find module '../../src/middleware/error.middleware'
+# Require stack:
+# - <local-path>/test/auth/requireAuth.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+#     at Function._load (node:internal/modules/cjs/loader:1175:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1445:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (<local-path>/test/auth/requireAuth.test.js:5:25)
+#     at Module._compile (node:internal/modules/cjs/loader:1688:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '<local-path>/test/auth/requireAuth.test.js'
+#   ]
+# }
+# Node.js v22.18.0
+# Subtest: test/auth/requireAuth.test.js
+not ok 3 - test/auth/requireAuth.test.js
+  ---
+  duration_ms: 121.609208
+  type: 'test'
+  location: '<local-path>/test/auth/requireAuth.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/cjs/loader:1368
+#   throw err;
+#   ^
+# Error: Cannot find module '../../src/middleware/error.middleware'
+# Require stack:
+# - <local-path>/test/auth/requireRole.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+#     at Function._load (node:internal/modules/cjs/loader:1175:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1445:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (<local-path>/test/auth/requireRole.test.js:5:25)
+#     at Module._compile (node:internal/modules/cjs/loader:1688:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '<local-path>/test/auth/requireRole.test.js'
+#   ]
+# }
+# Node.js v22.18.0
+# Subtest: test/auth/requireRole.test.js
+not ok 4 - test/auth/requireRole.test.js
+  ---
+  duration_ms: 120.467584
+  type: 'test'
+  location: '<local-path>/test/auth/requireRole.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# ◇ injected env (0) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 11 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.698584
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 1
+# fail 10
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 602.989458
+
+$ npm install express-rate-limit
+
+added 2 packages, and audited 104 packages in 797ms
+
+36 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ node --test test/auth/rateLimit.test.js (expected red before limiter)
+TAP version 13
+# Subtest: returns a standardized 429 after too many authentication requests
+not ok 1 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 46.314167
+  type: 'test'
+  location: '<local-path>/test/auth/rateLimit.test.js:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    400 !== 429
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 429
+  actual: 400
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (<local-path>/test/auth/rateLimit.test.js:42:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 371.040917
+
+$ npm test (auth refactor)
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 1 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 58.665459
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 2 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 6.472041
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 3 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 63.006584
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 4 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 322.3315
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 5 - rejects an email that is already registered
+  ---
+  duration_ms: 7.1995
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 6 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 4.586291
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 7 - returns a client error for malformed JSON
+  ---
+  duration_ms: 4.490958
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 8 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 3.666375
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 9 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 2.888708
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 10 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 31.51925
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 11 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 4.084458
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 12 - rejects a token signed with a different secret
+  ---
+  duration_ms: 4.247
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 13 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 36.363375
+  type: 'test'
+  ...
+# ◇ injected env (0) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 14 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.569125
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 797.399709
+
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: returns standardized errors for unknown routes
+ok 1 - returns standardized errors for unknown routes
+  ---
+  duration_ms: 24.332083
+  type: 'test'
+  ...
+# Subtest: rejects cross-origin requests that are not configured
+ok 2 - rejects cross-origin requests that are not configured
+  ---
+  duration_ms: 2.532916
+  type: 'test'
+  ...
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 3 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 83.789791
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 4 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 6.075542
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 5 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 68.316375
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 6 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 303.7095
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 7 - rejects an email that is already registered
+  ---
+  duration_ms: 3.30125
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 8 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 2.909292
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 9 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.253958
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 10 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.603833
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 11 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.641375
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 12 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 32.286042
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 13 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 8.645125
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 14 - rejects a token signed with a different secret
+  ---
+  duration_ms: 2.324
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 15 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 39.657916
+  type: 'test'
+  ...
+# ◇ injected env (0) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 16 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.503125
+  type: 'test'
+  ...
+# Subtest: refuses to start without a MongoDB URI
+ok 17 - refuses to start without a MongoDB URI
+  ---
+  duration_ms: 0.093375
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 740.168083
+
+$ find src test -name "*.js" -print0 | xargs -0 -n1 node --check; node --check src/server.js
+JavaScript syntax checks passed.
+
+$ git diff --check
+Whitespace check passed.
+
+$ npm ls --depth=0
+tdd-kata@1.0.0 <local-path>
+├── bcryptjs@3.0.3
+├── cors@2.8.6
+├── dotenv@18.0.10
+├── express-rate-limit@8.7.6
+├── express@5.3.0
+├── jsonwebtoken@9.0.3
+└── mongoose@9.13.4
+
+
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: returns standardized errors for unknown routes
+ok 1 - returns standardized errors for unknown routes
+  ---
+  duration_ms: 20.897792
+  type: 'test'
+  ...
+# Subtest: rejects cross-origin requests that are not configured
+ok 2 - rejects cross-origin requests that are not configured
+  ---
+  duration_ms: 3.991583
+  type: 'test'
+  ...
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 3 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 64.618958
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 4 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 6.356458
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 5 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 78.7545
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 6 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 299.595542
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 7 - rejects an email that is already registered
+  ---
+  duration_ms: 3.141708
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 8 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 2.083042
+  type: 'test'
+  ...
+# Subtest: rejects passwords longer than bcrypt's supported input size
+ok 9 - rejects passwords longer than bcrypt's supported input size
+  ---
+  duration_ms: 2.754458
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 10 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.8425
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 11 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.349
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 12 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.665542
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 13 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 37.82625
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 14 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 6.9945
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 15 - rejects a token signed with a different secret
+  ---
+  duration_ms: 2.11875
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 16 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 40.362625
+  type: 'test'
+  ...
+# ◇ injected env (0) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 17 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.524292
+  type: 'test'
+  ...
+# Subtest: refuses to start without a MongoDB URI
+ok 18 - refuses to start without a MongoDB URI
+  ---
+  duration_ms: 0.090667
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 758.365583
+
+$ find src test -name "*.js" -print0 | xargs -0 -n1 node --check; git diff --check
+Syntax and whitespace checks passed.
+
+$ env -u MONGO_URI -u JWT_SECRET npm start (expected startup validation failure)
+
+> tdd-kata@1.0.0 start
+> node src/server.js
+
+◇ injected env (0) from .env
+Failed to start server: JWT_SECRET must be set to a random value of at least 32 bytes.
+Startup correctly rejected missing JWT_SECRET.
+
+$ git status --short; git diff --stat
+ M .env.example
+ M README.md
+ D app.js
+ M package-lock.json
+ M package.json
+ M src/app.js
+ M src/config/database.js
+ M src/controllers/authController.js
+ M src/middleware/requireAuth.js
+ M src/models/User.js
+ M src/routes/authRoutes.js
+ M src/server.js
+ M test/auth/login.test.js
+ M test/auth/register.test.js
+ M test/auth/requireAuth.test.js
+ M test/auth/requireRole.test.js
+?? src/config/config.js
+?? src/middleware/authRateLimiter.js
+?? src/middleware/error.middleware.js
+?? src/services/
+?? src/utils/
+?? src/validators/
+?? terminal-commands.log
+?? test/auth/app.test.js
+?? test/auth/rateLimit.test.js
+?? test/auth/startup.test.js
+ .env.example                      |  5 +--
+ README.md                         | 58 +++++++++++++++++++++++++++------
+ app.js                            |  6 ----
+ package-lock.json                 | 29 +++++++++++++++++
+ package.json                      |  7 ++--
+ src/app.js                        | 46 +++++++++++++++++++--------
+ src/config/database.js            |  6 +---
+ src/controllers/authController.js | 67 +++++----------------------------------
+ src/middleware/requireAuth.js     | 11 ++++---
+ src/models/User.js                |  4 ++-
+ src/routes/authRoutes.js          | 11 ++++---
+ src/server.js                     | 27 +++++++++-------
+ test/auth/login.test.js           | 14 +++++---
+ test/auth/register.test.js        | 45 ++++++++++++++++++++++----
+ test/auth/requireAuth.test.js     | 14 ++++++--
+ test/auth/requireRole.test.js     | 11 ++++++-
+ 16 files changed, 229 insertions(+), 132 deletions(-)
+
+$ node --test test/auth/errorHandling.test.js
+TAP version 13
+# Subtest: maps a concurrent duplicate-email database error to a conflict
+ok 1 - maps a concurrent duplicate-email database error to a conflict
+  ---
+  duration_ms: 283.889542
+  type: 'test'
+  ...
+# Subtest: does not expose unexpected database errors to clients
+ok 2 - does not expose unexpected database errors to clients
+  ---
+  duration_ms: 3.014916
+  type: 'test'
+  ...
+# Error: Test hook "before" at test/auth/errorHandling.test.js:27:1 generated asynchronous activity after the test ended. This activity created the error "Error: internal database details" and would have caused the test to fail, but instead triggered an unhandledRejection event.
+# Subtest: test/auth/errorHandling.test.js
+not ok 1 - test/auth/errorHandling.test.js
+  ---
+  duration_ms: 629.095291
+  type: 'test'
+  location: '<local-path>/test/auth/errorHandling.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 2
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 639.156167
+
+$ node --test test/auth/errorHandling.test.js (after fixing the Mongoose query test double)
+TAP version 13
+# Subtest: maps a concurrent duplicate-email database error to a conflict
+ok 1 - maps a concurrent duplicate-email database error to a conflict
+  ---
+  duration_ms: 285.525708
+  type: 'test'
+  ...
+# Subtest: does not expose unexpected database errors to clients
+ok 2 - does not expose unexpected database errors to clients
+  ---
+  duration_ms: 2.936417
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 620.071833
+
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: returns standardized errors for unknown routes
+ok 1 - returns standardized errors for unknown routes
+  ---
+  duration_ms: 26.021334
+  type: 'test'
+  ...
+# Subtest: rejects cross-origin requests that are not configured
+ok 2 - rejects cross-origin requests that are not configured
+  ---
+  duration_ms: 6.542
+  type: 'test'
+  ...
+# Subtest: allows a configured frontend origin
+ok 3 - allows a configured frontend origin
+  ---
+  duration_ms: 3.553208
+  type: 'test'
+  ...
+# Subtest: maps a concurrent duplicate-email database error to a conflict
+ok 4 - maps a concurrent duplicate-email database error to a conflict
+  ---
+  duration_ms: 342.757584
+  type: 'test'
+  ...
+# Subtest: does not expose unexpected database errors to clients
+ok 5 - does not expose unexpected database errors to clients
+  ---
+  duration_ms: 3.528042
+  type: 'test'
+  ...
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 6 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 73.35575
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 7 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 7.847458
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 8 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 86.13825
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 9 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 333.308292
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 10 - rejects an email that is already registered
+  ---
+  duration_ms: 2.848458
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 11 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 2.933875
+  type: 'test'
+  ...
+# Subtest: rejects passwords longer than bcrypt's supported input size
+ok 12 - rejects passwords longer than bcrypt's supported input size
+  ---
+  duration_ms: 1.546916
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 13 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.8325
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 14 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.413
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 15 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.2335
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 16 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 36.782708
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 17 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 5.96475
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 18 - rejects a token signed with a different secret
+  ---
+  duration_ms: 5.09975
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 19 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 32.196625
+  type: 'test'
+  ...
+# ◇ injected env (0) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 20 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.603875
+  type: 'test'
+  ...
+# Subtest: refuses to start without a MongoDB URI
+ok 21 - refuses to start without a MongoDB URI
+  ---
+  duration_ms: 0.091083
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 870.778208
+
+$ find src test -name "*.js" -print0 | xargs -0 -n1 node --check; git diff --check; npm ls --depth=0
+tdd-kata@1.0.0 <local-path>
+├── bcryptjs@3.0.3
+├── cors@2.8.6
+├── dotenv@18.0.10
+├── express-rate-limit@8.7.6
+├── express@5.3.0
+├── jsonwebtoken@9.0.3
+└── mongoose@9.13.4
+
+Syntax, whitespace, and dependency checks passed.
+
+$ git status --short
+ M .env.example
+ M README.md
+ D app.js
+ M package-lock.json
+ M package.json
+ M src/app.js
+ M src/config/database.js
+ M src/controllers/authController.js
+ M src/middleware/requireAuth.js
+ M src/models/User.js
+ M src/routes/authRoutes.js
+ M src/server.js
+ M test/auth/login.test.js
+ M test/auth/register.test.js
+ M test/auth/requireAuth.test.js
+ M test/auth/requireRole.test.js
+?? src/config/config.js
+?? src/middleware/authRateLimiter.js
+?? src/middleware/error.middleware.js
+?? src/services/
+?? src/utils/
+?? src/validators/
+?? terminal-commands.log
+?? test/auth/app.test.js
+?? test/auth/errorHandling.test.js
+?? test/auth/rateLimit.test.js
+?? test/auth/startup.test.js
+
+$ inspect .env keys and JWT secret byte count without printing values
+.env: absent
+
+$ git check-ignore -v .env
+.gitignore:2:.env	.env
+
+$ create an ignored .env with a generated JWT_SECRET (value withheld)
+Created ignored .env with a generated JWT_SECRET. Secret value withheld.
+
+$ git check-ignore -v .env
+.gitignore:2:.env	.env
+
+$ inspect .env keys and JWT secret byte count without printing values
+keys: JWT_SECRET
+JWT_SECRET bytes: 64
+MONGO_URI configured: False
+
+$ npm start (verify next required setting; Mongo URI intentionally not supplied)
+
+> tdd-kata@1.0.0 start
+> node src/server.js
+
+◇ injected env (1) from .env
+Failed to start server: MONGO_URI must be set before starting the server.
+Startup stopped at the missing MongoDB URI as expected.
+
+$ git status --short
+ M .env.example
+ M README.md
+ D app.js
+ M package-lock.json
+ M package.json
+ M src/app.js
+ M src/config/database.js
+ M src/controllers/authController.js
+ M src/middleware/requireAuth.js
+ M src/models/User.js
+ M src/routes/authRoutes.js
+ M src/server.js
+ M test/auth/login.test.js
+ M test/auth/register.test.js
+ M test/auth/requireAuth.test.js
+ M test/auth/requireRole.test.js
+?? src/config/config.js
+?? src/middleware/authRateLimiter.js
+?? src/middleware/error.middleware.js
+?? src/services/
+?? src/utils/
+?? src/validators/
+?? terminal-commands.log
+?? test/auth/app.test.js
+?? test/auth/errorHandling.test.js
+?? test/auth/rateLimit.test.js
+?? test/auth/startup.test.js
+
+$ validate MongoDB URI structure without displaying its value
+MONGO_URI configured: true
+URI contains whitespace: false
+URI starts with mongodb+srv://<redacted> true
+Raw @ separator count: 2
+Password contains URL-encoded @: false
+Looks like an unfilled template: false
+URL parser accepted URI: true
+Hostname present: true
+MongoDB URI parser accepted URI: false
+
+$ encode raw @ characters inside MongoDB URI credentials; do not print or connect
+Encoded raw @ characters in MongoDB credentials.
+MongoDB connection-string parser accepted the updated format.
+URI and credentials were not printed; no database connection was attempted.
+
+$ inspect Git status, remote, and local Postman artifact names (no env values)
+ M .env.example
+ M README.md
+ D app.js
+ M package-lock.json
+ M package.json
+ M src/app.js
+ M src/config/database.js
+ M src/controllers/authController.js
+ M src/middleware/requireAuth.js
+ M src/models/User.js
+ M src/routes/authRoutes.js
+ M src/server.js
+ M test/auth/login.test.js
+ M test/auth/register.test.js
+ M test/auth/requireAuth.test.js
+ M test/auth/requireRole.test.js
+?? src/config/config.js
+?? src/middleware/authRateLimiter.js
+?? src/middleware/error.middleware.js
+?? src/services/authService.js
+?? src/utils/ApiError.js
+?? src/utils/ApiResponse.js
+?? src/utils/asyncHandler.js
+?? src/utils/validation.js
+?? src/validators/authValidator.js
+?? terminal-commands.log
+?? test/auth/app.test.js
+?? test/auth/errorHandling.test.js
+?? test/auth/rateLimit.test.js
+?? test/auth/startup.test.js
+Branch: main
+Remote: origin	https://github.com/Ahadmemon/TDD-Kata-Event-Ticket-Booking-System.git (fetch)
+origin	https://github.com/Ahadmemon/TDD-Kata-Event-Ticket-Booking-System.git (push)
+Local Postman-related files:
+Staged summary:
+
+$ replace any credential-bearing MONGO_URI in .env.example with safe placeholders
+Replaced .env.example MongoDB URI with credential-free placeholders.
+
+$ verify .env.example has placeholders and no ignored .env is staged
+MONGO_URI placeholder present: true
+JWT_SECRET placeholder present: true
+
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: returns standardized errors for unknown routes
+ok 1 - returns standardized errors for unknown routes
+  ---
+  duration_ms: 24.261625
+  type: 'test'
+  ...
+# Subtest: rejects cross-origin requests that are not configured
+ok 2 - rejects cross-origin requests that are not configured
+  ---
+  duration_ms: 3.962333
+  type: 'test'
+  ...
+# Subtest: allows a configured frontend origin
+ok 3 - allows a configured frontend origin
+  ---
+  duration_ms: 2.385958
+  type: 'test'
+  ...
+# Subtest: maps a concurrent duplicate-email database error to a conflict
+ok 4 - maps a concurrent duplicate-email database error to a conflict
+  ---
+  duration_ms: 307.098625
+  type: 'test'
+  ...
+# Subtest: does not expose unexpected database errors to clients
+ok 5 - does not expose unexpected database errors to clients
+  ---
+  duration_ms: 3.611334
+  type: 'test'
+  ...
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 6 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 87.032333
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 7 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 7.758291
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 8 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 63.410542
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 9 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 309.236208
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 10 - rejects an email that is already registered
+  ---
+  duration_ms: 3.29875
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 11 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 2.0005
+  type: 'test'
+  ...
+# Subtest: rejects passwords longer than bcrypt's supported input size
+ok 12 - rejects passwords longer than bcrypt's supported input size
+  ---
+  duration_ms: 1.400542
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 13 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.058625
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 14 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.743125
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 15 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.574167
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 16 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 36.100459
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 17 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 8.572334
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 18 - rejects a token signed with a different secret
+  ---
+  duration_ms: 3.734625
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 19 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 32.988583
+  type: 'test'
+  ...
+# ◇ injected env (2) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 20 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.500834
+  type: 'test'
+  ...
+# Subtest: refuses to start without a MongoDB URI
+ok 21 - refuses to start without a MongoDB URI
+  ---
+  duration_ms: 0.085834
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 739.317334
+
+$ find src test -name "*.js" -print0 | xargs -0 -n1 node --check; git diff --check
+Syntax and whitespace checks passed.
+
+$ redact local paths and any URI-like values from terminal-commands.log
+Redacted local paths and credential-shaped values without displaying the log.
+
+$ git fetch origin
+
+$ git status -sb; git check-ignore -v .env
+## main...origin/main
+ M .env.example
+ M README.md
+ D app.js
+ M package-lock.json
+ M package.json
+ M src/app.js
+ M src/config/database.js
+ M src/controllers/authController.js
+ M src/middleware/requireAuth.js
+ M src/models/User.js
+ M src/routes/authRoutes.js
+ M src/server.js
+ M test/auth/login.test.js
+ M test/auth/register.test.js
+ M test/auth/requireAuth.test.js
+ M test/auth/requireRole.test.js
+?? src/config/config.js
+?? src/middleware/authRateLimiter.js
+?? src/middleware/error.middleware.js
+?? src/services/
+?? src/utils/
+?? src/validators/
+?? terminal-commands.log
+?? test/auth/app.test.js
+?? test/auth/errorHandling.test.js
+?? test/auth/rateLimit.test.js
+?? test/auth/startup.test.js
+.gitignore:2:.env	.env
+
+$ remove trailing whitespace from terminal-commands.log
+Removed trailing whitespace from the log.
+
+$ git add -A; git diff --cached --check
+All requested auth changes staged; .env remains ignored.

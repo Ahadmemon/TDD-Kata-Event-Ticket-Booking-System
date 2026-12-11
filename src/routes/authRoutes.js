@@ -1,12 +1,15 @@
 const express = require("express");
 const { createAuthController } = require("../controllers/authController");
+const { createAuthRateLimiter } = require("../middleware/authRateLimiter");
+const asyncHandler = require("../utils/asyncHandler");
 
-function createAuthRouter(options) {
+function createAuthRouter({ authService }) {
   const router = express.Router();
-  const authController = createAuthController(options);
+  const authController = createAuthController({ authService });
+  const authRateLimiter = createAuthRateLimiter();
 
-  router.post("/register", authController.register);
-  router.post("/login", authController.login);
+  router.post("/register", authRateLimiter, asyncHandler(authController.register));
+  router.post("/login", authRateLimiter, asyncHandler(authController.login));
 
   return router;
 }

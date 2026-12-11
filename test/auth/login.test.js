@@ -44,15 +44,17 @@ test("logs in a user with valid credentials and returns a JWT", async () => {
   const response = await fetch(`${baseUrl}/api/auth/login`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ email: savedUser.email, password }),
+    body: JSON.stringify({ email: "ADA@example.com", password }),
   });
   const body = await response.json();
 
   assert.equal(response.status, 200);
-  assert.equal(body.user.id, "42");
-  assert.equal(body.user.email, savedUser.email);
-  assert.equal("password" in body.user, false);
-  assert.equal(jwt.verify(body.token, jwtSecret).sub, "42");
+  assert.equal(body.success, true);
+  assert.equal(body.message, "Login successful.");
+  assert.equal(body.data.user.id, "42");
+  assert.equal(body.data.user.email, savedUser.email);
+  assert.equal("password" in body.data.user, false);
+  assert.equal(jwt.verify(body.data.token, jwtSecret).sub, "42");
 });
 
 test("rejects incorrect credentials with a generic unauthorized response", async () => {
@@ -64,5 +66,7 @@ test("rejects incorrect credentials with a generic unauthorized response", async
   const body = await response.json();
 
   assert.equal(response.status, 401);
+  assert.equal(body.success, false);
   assert.equal(body.message, "Invalid email or password.");
+  assert.deepEqual(body.errors, []);
 });

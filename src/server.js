@@ -1,20 +1,25 @@
-require("dotenv").config();
-
 const { createApp } = require("./app");
 const { connectToDatabase } = require("./config/database");
+const { getConfig } = require("./config/config");
 
 async function startServer() {
-  if (!process.env.JWT_SECRET) {
-    throw new Error("JWT_SECRET must be set before starting the server.");
-  }
+  const config = getConfig();
+  await connectToDatabase(config.mongoUri);
 
-  await connectToDatabase();
-
-  const port = Number(process.env.PORT) || 3000;
-  const app = createApp();
-  return app.listen(port, () => {
-    console.log(`Server listening on port ${port}`);
+  const app = createApp({
+    jwtSecret: config.jwtSecret,
+    corsOrigins: config.corsOrigins,
+  });
+  return app.listen(config.port, () => {
+    console.log(`Server listening on port ${config.port}`);
   });
 }
 
 module.exports = { startServer };
+
+if (require.main === module) {
+  startServer().catch((error) => {
+    console.error("Failed to start server:", error.message);
+    process.exitCode = 1;
+  });
+}

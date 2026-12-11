@@ -2,9 +2,22 @@
 
 ## Backend setup
 
-The backend uses Express and MongoDB. Configure a persistent MongoDB instance and
-copy `.env.example` to `.env`, then set `MONGO_URI` and replace `JWT_SECRET` with
-a long, random value. The server refuses to start if either setting is missing.
+The backend uses Express and MongoDB. Copy `.env.example` to `.env`, replace the
+MongoDB URI placeholders with your persistent database's values, and set
+`JWT_SECRET` to a random value of at least 32 bytes. URL-encode special
+characters in the MongoDB username or password (for example, `@` as `%40`).
+Never commit `.env` or paste database credentials into source files. The server
+refuses to start if the database URI is missing or the JWT secret is too short.
+The Express application is created in `src/app.js`; `src/server.js` connects to
+MongoDB and starts the listener.
+Set `CORS_ORIGINS` to a comma-separated list of trusted frontend origins.
+Authentication endpoints are limited to 10 requests per IP every 15 minutes.
+
+Generate a JWT secret locally with:
+
+```sh
+openssl rand -base64 48
+```
 
 ```sh
 npm install
@@ -26,10 +39,27 @@ npm start
 }
 ```
 
-Returns `201` with the public user profile and a one-hour JWT. Email addresses
-are normalized to lowercase, passwords are hashed with bcrypt, and new accounts
-receive the `user` role. Duplicate email addresses return `409`; invalid input
-returns `400`.
+Returns `201` with this response structure and a one-hour JWT:
+
+```json
+{
+  "success": true,
+  "message": "User registered successfully.",
+  "data": {
+    "user": {
+      "id": "user-id",
+      "name": "Ada Lovelace",
+      "email": "ada@example.com",
+      "role": "user"
+    },
+    "token": "jwt"
+  }
+}
+```
+
+Email addresses are normalized to lowercase, passwords are hashed with bcrypt,
+and new accounts receive the `user` role regardless of submitted role fields.
+Duplicate email addresses return `409`; invalid input returns `400`.
 
 ### Log in
 
@@ -42,8 +72,18 @@ returns `400`.
 }
 ```
 
-Returns `200` with the public user profile and a one-hour JWT. Invalid
-credentials return `401`.
+Returns `200` with the same `success` / `message` / `data` response structure
+and a one-hour JWT. Invalid credentials return `401`.
+
+Errors use a consistent shape:
+
+```json
+{
+  "success": false,
+  "message": "Invalid email or password.",
+  "errors": []
+}
+```
 
 Protected routes can use `createRequireAuth` from `src/middleware/requireAuth.js`
 and apply `requireRole("admin")` after authentication for admin-only operations.
