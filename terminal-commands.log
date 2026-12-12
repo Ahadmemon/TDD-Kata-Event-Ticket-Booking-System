@@ -1317,7 +1317,7 @@ $ git status --short
 $ validate MongoDB URI structure without displaying its value
 MONGO_URI configured: true
 URI contains whitespace: false
-URI starts with mongodb+srv://<redacted> true
+[REDACTED: potentially sensitive value]
 Raw @ separator count: 2
 Password contains URL-encoded @: false
 Looks like an unfilled template: false
@@ -2922,7 +2922,7 @@ author trailer.
 git commit -m "feat: Implement user registration endpoint
 Used an AI assistant to generate the initial boilerplate for the
 controller and service, then manually added validation logic.
-Co-authored-by: AI Tool Name <AI@users.noreply.github.com>"
+[REDACTED: potentially sensitive value]
 • README Documentation: Your README.md file must include a detailed section titled "My AI
 Usage". In this section, you must describe:
 • Which AI tools you used (e.g., GitHub Copilot, ChatGPT, Gemini, etc.).
@@ -3396,7 +3396,7 @@ A  test/events/eventValidator.test.js
 
 $ git add terminal-commands.log
 $ git diff --cached --check
-$ git commit -m "feat: complete admin event management backend" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+[REDACTED: potentially sensitive value]
 $ git push origin main
 
 $ node --test test/events/bookingValidator.test.js (expected red before implementation)
@@ -4421,6 +4421,474 @@ $ git diff --check
 
 $ git add client booking backend files only
 $ git diff --cached --check
-$ git commit -m "feat: add client event booking backend" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+[REDACTED: potentially sensitive value]
 $ git push origin main
 $ git status --short --branch
+
+$ npm create vite@latest frontend -- --template react --no-interactive
+npm warn exec The following package was not found and will be installed: create-vite@9.4.0
+
+> tdd-kata@1.0.0 npx
+> cva frontend --template react --no-interactive
+
+
+create-vite v9.4.0
+
+│
+◇  Scaffolding project in /Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/frontend...
+│
+└  Done. Now run:
+
+  cd frontend
+  npm install
+  npm run dev
+
+
+$ cd frontend && npm install lucide-react && npm install -D tailwindcss @tailwindcss/vite
+
+added 25 packages, and audited 26 packages in 16s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+added 17 packages, and audited 49 packages in 5s
+
+11 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ cd frontend && npm run lint
+
+> frontend@0.0.0 lint
+> oxlint
+
+src/components/BookingsPanel.jsx:130:52: warning react(purity): Cannot call impure function during render help: `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+src/components/BookingsPanel.jsx:36:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/components/EventCard.jsx:37:57: warning react(purity): Cannot call impure function during render help: `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+src/components/AdminDashboard.jsx:96:73: warning react(purity): Cannot call impure function during render help: `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+src/components/AdminDashboard.jsx:99:42: warning react(purity): Cannot call impure function during render help: `Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+src/components/AdminDashboard.jsx:269:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+src/App.jsx:679:21: warning react(purity): Cannot call impure function during render help: `Date` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component re-renders
+src/App.jsx:111:5: warning react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+
+$ cd frontend && npm run build
+
+> frontend@0.0.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2222 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.59 kB │ gzip:  0.36 kB
+dist/assets/index-Bh2iyq8Z.css   48.96 kB │ gzip:  8.82 kB
+dist/assets/index-BiC0Uing.js   290.14 kB │ gzip: 85.10 kB
+
+✓ built in 223ms
+
+$ cd frontend && npm run lint
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+$ cd frontend && npm run build
+
+> frontend@0.0.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2223 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.59 kB │ gzip:  0.36 kB
+dist/assets/index-Bh2iyq8Z.css   48.96 kB │ gzip:  8.82 kB
+dist/assets/index-eaQVcilz.js   290.78 kB │ gzip: 85.33 kB
+
+✓ built in 189ms
+
+$ sed -i  -E s/[[:space:]]+\$// terminal-commands.log
+$ git diff --check
+
+$ npm --prefix frontend run dev -- --host localhost
+
+$ curl -I http://localhost:5173
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/1.1 200 OK
+Vary: Origin
+Content-Type: text/html
+Cache-Control: no-cache
+Etag: W/"2ed-MjiHik+AnELY4j1heXOHnf65oRk"
+Date: Sat, 12 Dec 2026 18:57:52 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: returns standardized errors for unknown routes
+ok 1 - returns standardized errors for unknown routes
+  ---
+  duration_ms: 22.20675
+  type: 'test'
+  ...
+# Subtest: rejects cross-origin requests that are not configured
+ok 2 - rejects cross-origin requests that are not configured
+  ---
+  duration_ms: 2.911166
+  type: 'test'
+  ...
+# Subtest: allows a configured frontend origin
+ok 3 - allows a configured frontend origin
+  ---
+  duration_ms: 3.950917
+  type: 'test'
+  ...
+# Subtest: maps a concurrent duplicate-email database error to a conflict
+ok 4 - maps a concurrent duplicate-email database error to a conflict
+  ---
+  duration_ms: 436.502458
+  type: 'test'
+  ...
+# Subtest: does not expose unexpected database errors to clients
+ok 5 - does not expose unexpected database errors to clients
+  ---
+  duration_ms: 3.377417
+  type: 'test'
+  ...
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 6 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 87.007459
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 7 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 8.705291
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 8 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 60.70025
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 9 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 428.419042
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 10 - rejects an email that is already registered
+  ---
+  duration_ms: 3.171042
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 11 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 1.952625
+  type: 'test'
+  ...
+# Subtest: rejects passwords longer than bcrypt's supported input size
+ok 12 - rejects passwords longer than bcrypt's supported input size
+  ---
+  duration_ms: 2.616459
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 13 - returns a client error for malformed JSON
+  ---
+  duration_ms: 3.076542
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 14 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.664542
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 15 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.931625
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 16 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 54.550416
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 17 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 6.951584
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 18 - rejects a token signed with a different secret
+  ---
+  duration_ms: 2.314041
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 19 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 36.958292
+  type: 'test'
+  ...
+# ◇ injected env (2) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 20 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.502458
+  type: 'test'
+  ...
+# Subtest: refuses to start without a MongoDB URI
+ok 21 - refuses to start without a MongoDB URI
+  ---
+  duration_ms: 0.088375
+  type: 'test'
+  ...
+# Subtest: admin-only event CRUD, ticket safety, listing, and status workflow
+ok 22 - admin-only event CRUD, ticket safety, listing, and status workflow
+  ---
+  duration_ms: 87.245542
+  type: 'test'
+  ...
+# Subtest: promotes an existing account by normalized email without a public endpoint
+ok 23 - promotes an existing account by normalized email without a public endpoint
+  ---
+  duration_ms: 0.68425
+  type: 'test'
+  ...
+# Subtest: rejects malformed or unknown accounts during admin promotion
+ok 24 - rejects malformed or unknown accounts during admin promotion
+  ---
+  duration_ms: 0.257834
+  type: 'test'
+  ...
+# Subtest: validates a booking snapshot and defaults its status to confirmed
+ok 25 - validates a booking snapshot and defaults its status to confirmed
+  ---
+  duration_ms: 5.07175
+  type: 'test'
+  ...
+# Subtest: rejects fractional tickets and totals inconsistent with the price snapshot
+ok 26 - rejects fractional tickets and totals inconsistent with the price snapshot
+  ---
+  duration_ms: 3.767084
+  type: 'test'
+  ...
+# Subtest: booking APIs require authentication and complete the client workflow
+ok 27 - booking APIs require authentication and complete the client workflow
+  ---
+  duration_ms: 40.100875
+  type: 'test'
+  ...
+# Subtest: books tickets transactionally and saves the price at booking time
+ok 28 - books tickets transactionally and saves the price at booking time
+  ---
+  duration_ms: 1.697084
+  type: 'test'
+  ...
+# Subtest: rejects sold-out and over-limit orders without changing inventory
+ok 29 - rejects sold-out and over-limit orders without changing inventory
+  ---
+  duration_ms: 0.485
+  type: 'test'
+  ...
+# Subtest: enforces the per-user maximum across multiple confirmed bookings
+ok 30 - enforces the per-user maximum across multiple confirmed bookings
+  ---
+  duration_ms: 0.290167
+  type: 'test'
+  ...
+# Subtest: requires explicit selection when an event has multiple ticket types
+ok 31 - requires explicit selection when an event has multiple ticket types
+  ---
+  duration_ms: 0.196541
+  type: 'test'
+  ...
+# Subtest: cancels the owner's booking once and returns inventory
+ok 32 - cancels the owner's booking once and returns inventory
+  ---
+  duration_ms: 0.339875
+  type: 'test'
+  ...
+# Subtest: does not allow another user to cancel a booking
+ok 33 - does not allow another user to cancel a booking
+  ---
+  duration_ms: 0.153917
+  type: 'test'
+  ...
+# Subtest: rejects bookings after the deadline and cancellations after event start
+ok 34 - rejects bookings after the deadline and cancellations after event start
+  ---
+  duration_ms: 0.293541
+  type: 'test'
+  ...
+# Subtest: lists the authenticated user's bookings
+ok 35 - lists the authenticated user's bookings
+  ---
+  duration_ms: 0.147792
+  type: 'test'
+  ...
+# Subtest: validates ticket counts and optional ticket type selection
+ok 36 - validates ticket counts and optional ticket type selection
+  ---
+  duration_ms: 0.631
+  type: 'test'
+  ...
+# Subtest: rejects fractional, zero, excessive, and malformed ticket requests
+ok 37 - rejects fractional, zero, excessive, and malformed ticket requests
+  ---
+  duration_ms: 0.239208
+  type: 'test'
+  ...
+# Subtest: accepts a valid event document with default booking limits
+ok 38 - accepts a valid event document with default booking limits
+  ---
+  duration_ms: 6.535583
+  type: 'test'
+  ...
+# Subtest: rejects ticket capacities that do not add up to event capacity
+ok 39 - rejects ticket capacities that do not add up to event capacity
+  ---
+  duration_ms: 1.657167
+  type: 'test'
+  ...
+# Subtest: rejects invalid date order and sold counts beyond capacity
+ok 40 - rejects invalid date order and sold counts beyond capacity
+  ---
+  duration_ms: 0.833584
+  type: 'test'
+  ...
+# Subtest: rejects non-integer booking limits and non-HTTP event images
+ok 41 - rejects non-integer booking limits and non-HTTP event images
+  ---
+  duration_ms: 1.303458
+  type: 'test'
+  ...
+# Subtest: reports a missing ticket type name as a Mongoose validation error
+ok 42 - reports a missing ticket type name as a Mongoose validation error
+  ---
+  duration_ms: 0.796875
+  type: 'test'
+  ...
+# Subtest: normalizes event input and initializes ticket availability
+ok 43 - normalizes event input and initializes ticket availability
+  ---
+  duration_ms: 2.004834
+  type: 'test'
+  ...
+# Subtest: rejects event capacity that differs from ticket type capacity
+ok 44 - rejects event capacity that differs from ticket type capacity
+  ---
+  duration_ms: 0.297625
+  type: 'test'
+  ...
+# Subtest: rejects deadlines after the event starts and end times before start times
+ok 45 - rejects deadlines after the event starts and end times before start times
+  ---
+  duration_ms: 0.785709
+  type: 'test'
+  ...
+# Subtest: preserves sold tickets when ticket types are edited
+ok 46 - preserves sold tickets when ticket types are edited
+  ---
+  duration_ms: 0.520416
+  type: 'test'
+  ...
+# Subtest: rejects reducing a ticket type below its sold count
+ok 47 - rejects reducing a ticket type below its sold count
+  ---
+  duration_ms: 0.347416
+  type: 'test'
+  ...
+# Subtest: parses bounded event listing filters and pagination
+ok 48 - parses bounded event listing filters and pagination
+  ---
+  duration_ms: 0.185167
+  type: 'test'
+  ...
+# Subtest: rejects invalid listing ranges and out-of-range pagination
+ok 49 - rejects invalid listing ranges and out-of-range pagination
+  ---
+  duration_ms: 0.125084
+  type: 'test'
+  ...
+# Subtest: rejects invalid booking limit updates instead of silently preserving defaults
+ok 50 - rejects invalid booking limit updates instead of silently preserving defaults
+  ---
+  duration_ms: 0.132584
+  type: 'test'
+  ...
+# Subtest: validates admin seat additions
+ok 51 - validates admin seat additions
+  ---
+  duration_ms: 0.306
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 958.231417
+
+$ cd frontend && npm run lint
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+$ cd frontend && npm run build
+
+> frontend@0.0.0 build
+> vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2223 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.59 kB │ gzip:  0.37 kB
+dist/assets/index-BNKVtqXw.css   48.28 kB │ gzip:  8.73 kB
+dist/assets/index-CqXI3zy0.js   291.40 kB │ gzip: 85.45 kB
+
+✓ built in 201ms
+
+$ sed -i  -E s/[[:space:]]+\$// terminal-commands.log
+$ git diff --check
+
+$ git status --short --branch
+## main...origin/main
+$ curl -sS -o /dev/null -w "Frontend status: %{http_code}\\n" http://localhost:5173/
+Frontend status: 200
+$ curl -sS -o /dev/null -w "Unauthenticated API status: %{http_code}\\n" -H "Origin: http://localhost:5173" http://localhost:5173/api/bookings/me
+Unauthenticated API status: 401
+
+$ git add README.md package.json terminal-commands.log frontend
+$ git diff --cached --check
+$ git commit -m "feat: add client and admin frontend" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+$ git push origin main

@@ -25,6 +25,32 @@ npm test
 npm start
 ```
 
+## Frontend setup
+
+The client is a React SPA built with Vite and Tailwind CSS. Install its
+dependencies and start it in a second terminal:
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend runs at `http://localhost:5173` and proxies `/api` requests to the
+backend at `http://localhost:3000`. If the API is hosted elsewhere, set
+`VITE_API_BASE_URL` in `frontend/.env` (see `frontend/.env.example`). Add the
+frontend origin to `CORS_ORIGINS` when calling a separately hosted API.
+
+Alternatively, run the frontend from the repository root with
+`npm run frontend:dev`. Build it with `npm run frontend:build`; run the
+frontend linter from `frontend/` with `npm run lint`.
+
+The event discovery page, registration/login, booking history, and cancellation
+are available to clients. Admin accounts also see the event studio for event
+creation, editing, publishing/cancellation, seat additions, and deletion. The
+first admin account is provisioned out-of-band with the documented
+`npm run admin:promote -- email@example.com` command.
+
 ## Authentication API
 
 ### Register
