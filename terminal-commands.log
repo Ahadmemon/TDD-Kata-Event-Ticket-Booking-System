@@ -3398,3 +3398,1029 @@ $ git add terminal-commands.log
 $ git diff --cached --check
 $ git commit -m "feat: complete admin event management backend" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 $ git push origin main
+
+$ node --test test/events/bookingValidator.test.js (expected red before implementation)
+TAP version 13
+# node:internal/modules/cjs/loader:1368
+#   throw err;
+#   ^
+# Error: Cannot find module '../../src/validators/bookingValidator'
+# Require stack:
+# - /Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingValidator.test.js
+#     at Function._resolveFilename (node:internal/modules/cjs/loader:1365:15)
+#     at defaultResolveImpl (node:internal/modules/cjs/loader:1021:19)
+#     at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1026:22)
+#     at Function._load (node:internal/modules/cjs/loader:1175:37)
+#     at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+#     at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+#     at Module.require (node:internal/modules/cjs/loader:1445:12)
+#     at require (node:internal/modules/helpers:135:16)
+#     at Object.<anonymous> (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingValidator.test.js:3:33)
+#     at Module._compile (node:internal/modules/cjs/loader:1688:14) {
+#   code: 'MODULE_NOT_FOUND',
+#   requireStack: [
+#     '/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingValidator.test.js'
+#   ]
+# }
+# Node.js v22.18.0
+# Subtest: test/events/bookingValidator.test.js
+not ok 1 - test/events/bookingValidator.test.js
+  ---
+  duration_ms: 33.15075
+  type: 'test'
+  location: '/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingValidator.test.js:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 40.517375
+
+$ node --test test/events/bookingValidator.test.js test/events/bookingService.test.js
+TAP version 13
+# Subtest: books tickets transactionally and saves the price at booking time
+ok 1 - books tickets transactionally and saves the price at booking time
+  ---
+  duration_ms: 1.505958
+  type: 'test'
+  ...
+# Subtest: rejects sold-out and over-limit orders without changing inventory
+ok 2 - rejects sold-out and over-limit orders without changing inventory
+  ---
+  duration_ms: 0.370458
+  type: 'test'
+  ...
+# Subtest: enforces the per-user maximum across multiple confirmed bookings
+ok 3 - enforces the per-user maximum across multiple confirmed bookings
+  ---
+  duration_ms: 0.225125
+  type: 'test'
+  ...
+# Subtest: cancels the owner's booking once and returns inventory
+not ok 4 - cancels the owner's booking once and returns inventory
+  ---
+  duration_ms: 0.218417
+  type: 'test'
+  location: '/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingService.test.js:116:1'
+  failureType: 'testCodeFailure'
+  error: 'Invalid time value'
+  code: 'ERR_TEST_FAILURE'
+  name: 'RangeError'
+  stack: |-
+    Date.toISOString (<anonymous>)
+    toPublicBooking (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/services/bookingService.js:19:55)
+    /Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/services/bookingService.js:206:14
+    async /Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/services/bookingService.js:60:18
+    async inTransaction (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/services/bookingService.js:59:7)
+    async TestContext.<anonymous> (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingService.test.js:132:21)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: does not allow another user to cancel a booking
+ok 5 - does not allow another user to cancel a booking
+  ---
+  duration_ms: 0.157666
+  type: 'test'
+  ...
+# Subtest: rejects bookings after the deadline and cancellations after event start
+ok 6 - rejects bookings after the deadline and cancellations after event start
+  ---
+  duration_ms: 0.173916
+  type: 'test'
+  ...
+# Subtest: lists the authenticated user's bookings
+not ok 7 - lists the authenticated user's bookings
+  ---
+  duration_ms: 0.163167
+  type: 'test'
+  location: '/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingService.test.js:208:1'
+  failureType: 'testCodeFailure'
+  error: 'Invalid time value'
+  code: 'ERR_TEST_FAILURE'
+  name: 'RangeError'
+  stack: |-
+    Date.toISOString (<anonymous>)
+    toPublicBooking (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/services/bookingService.js:19:55)
+    Array.map (<anonymous>)
+    Object.listMyBookings (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/services/bookingService.js:170:21)
+    async TestContext.<anonymous> (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingService.test.js:234:20)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: validates ticket counts and optional ticket type selection
+ok 8 - validates ticket counts and optional ticket type selection
+  ---
+  duration_ms: 1.191708
+  type: 'test'
+  ...
+# Subtest: rejects fractional, zero, excessive, and malformed ticket requests
+ok 9 - rejects fractional, zero, excessive, and malformed ticket requests
+  ---
+  duration_ms: 0.246167
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 7
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.118375
+
+$ node --test test/events/bookingValidator.test.js test/events/bookingService.test.js
+TAP version 13
+# Subtest: books tickets transactionally and saves the price at booking time
+ok 1 - books tickets transactionally and saves the price at booking time
+  ---
+  duration_ms: 1.378625
+  type: 'test'
+  ...
+# Subtest: rejects sold-out and over-limit orders without changing inventory
+ok 2 - rejects sold-out and over-limit orders without changing inventory
+  ---
+  duration_ms: 0.411708
+  type: 'test'
+  ...
+# Subtest: enforces the per-user maximum across multiple confirmed bookings
+ok 3 - enforces the per-user maximum across multiple confirmed bookings
+  ---
+  duration_ms: 0.247292
+  type: 'test'
+  ...
+# Subtest: cancels the owner's booking once and returns inventory
+ok 4 - cancels the owner's booking once and returns inventory
+  ---
+  duration_ms: 0.262709
+  type: 'test'
+  ...
+# Subtest: does not allow another user to cancel a booking
+ok 5 - does not allow another user to cancel a booking
+  ---
+  duration_ms: 0.151291
+  type: 'test'
+  ...
+# Subtest: rejects bookings after the deadline and cancellations after event start
+ok 6 - rejects bookings after the deadline and cancellations after event start
+  ---
+  duration_ms: 0.207875
+  type: 'test'
+  ...
+# Subtest: lists the authenticated user's bookings
+ok 7 - lists the authenticated user's bookings
+  ---
+  duration_ms: 0.139708
+  type: 'test'
+  ...
+# Subtest: validates ticket counts and optional ticket type selection
+ok 8 - validates ticket counts and optional ticket type selection
+  ---
+  duration_ms: 2.68575
+  type: 'test'
+  ...
+# Subtest: rejects fractional, zero, excessive, and malformed ticket requests
+ok 9 - rejects fractional, zero, excessive, and malformed ticket requests
+  ---
+  duration_ms: 0.549333
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 221.02525
+
+$ node --test test/events/bookingRoutes.test.js test/events/bookingService.test.js test/events/bookingValidator.test.js
+TAP version 13
+# MongooseError: Connection operation buffering timed out after 10000ms
+#     at NativeConnection._waitForConnect (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/node_modules/mongoose/lib/connection.js:886:13)
+#     at async NativeConnection.startSession (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/node_modules/mongoose/lib/connection.js:698:3)
+#     at async inTransaction (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/services/bookingService.js:60:21)
+#     at async book (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/src/controllers/bookingController.js:5:21)
+# Subtest: booking APIs require authentication and complete the client workflow
+not ok 1 - booking APIs require authentication and complete the client workflow
+  ---
+  duration_ms: 10041.2815
+  type: 'test'
+  location: '/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingRoutes.test.js:69:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    500 !== 201
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 201
+  actual: 500
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/Users/abdulahadmemon/Documents/Company Assignments/TDD Kata/test/events/bookingRoutes.test.js:83:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: books tickets transactionally and saves the price at booking time
+ok 2 - books tickets transactionally and saves the price at booking time
+  ---
+  duration_ms: 1.47575
+  type: 'test'
+  ...
+# Subtest: rejects sold-out and over-limit orders without changing inventory
+ok 3 - rejects sold-out and over-limit orders without changing inventory
+  ---
+  duration_ms: 0.48025
+  type: 'test'
+  ...
+# Subtest: enforces the per-user maximum across multiple confirmed bookings
+ok 4 - enforces the per-user maximum across multiple confirmed bookings
+  ---
+  duration_ms: 0.261791
+  type: 'test'
+  ...
+# Subtest: cancels the owner's booking once and returns inventory
+ok 5 - cancels the owner's booking once and returns inventory
+  ---
+  duration_ms: 0.447542
+  type: 'test'
+  ...
+# Subtest: does not allow another user to cancel a booking
+ok 6 - does not allow another user to cancel a booking
+  ---
+  duration_ms: 0.222041
+  type: 'test'
+  ...
+# Subtest: rejects bookings after the deadline and cancellations after event start
+ok 7 - rejects bookings after the deadline and cancellations after event start
+  ---
+  duration_ms: 0.253792
+  type: 'test'
+  ...
+# Subtest: lists the authenticated user's bookings
+ok 8 - lists the authenticated user's bookings
+  ---
+  duration_ms: 0.328042
+  type: 'test'
+  ...
+# Subtest: validates ticket counts and optional ticket type selection
+ok 9 - validates ticket counts and optional ticket type selection
+  ---
+  duration_ms: 0.6455
+  type: 'test'
+  ...
+# Subtest: rejects fractional, zero, excessive, and malformed ticket requests
+ok 10 - rejects fractional, zero, excessive, and malformed ticket requests
+  ---
+  duration_ms: 0.263459
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 9
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10450.533541
+
+$ node --test test/events/bookingRoutes.test.js test/events/bookingService.test.js test/events/bookingValidator.test.js
+TAP version 13
+# Subtest: booking APIs require authentication and complete the client workflow
+ok 1 - booking APIs require authentication and complete the client workflow
+  ---
+  duration_ms: 28.949166
+  type: 'test'
+  ...
+# Subtest: books tickets transactionally and saves the price at booking time
+ok 2 - books tickets transactionally and saves the price at booking time
+  ---
+  duration_ms: 1.622625
+  type: 'test'
+  ...
+# Subtest: rejects sold-out and over-limit orders without changing inventory
+ok 3 - rejects sold-out and over-limit orders without changing inventory
+  ---
+  duration_ms: 0.426083
+  type: 'test'
+  ...
+# Subtest: enforces the per-user maximum across multiple confirmed bookings
+ok 4 - enforces the per-user maximum across multiple confirmed bookings
+  ---
+  duration_ms: 0.255666
+  type: 'test'
+  ...
+# Subtest: cancels the owner's booking once and returns inventory
+ok 5 - cancels the owner's booking once and returns inventory
+  ---
+  duration_ms: 0.269458
+  type: 'test'
+  ...
+# Subtest: does not allow another user to cancel a booking
+ok 6 - does not allow another user to cancel a booking
+  ---
+  duration_ms: 0.163541
+  type: 'test'
+  ...
+# Subtest: rejects bookings after the deadline and cancellations after event start
+ok 7 - rejects bookings after the deadline and cancellations after event start
+  ---
+  duration_ms: 0.221416
+  type: 'test'
+  ...
+# Subtest: lists the authenticated user's bookings
+ok 8 - lists the authenticated user's bookings
+  ---
+  duration_ms: 0.147541
+  type: 'test'
+  ...
+# Subtest: validates ticket counts and optional ticket type selection
+ok 9 - validates ticket counts and optional ticket type selection
+  ---
+  duration_ms: 0.614292
+  type: 'test'
+  ...
+# Subtest: rejects fractional, zero, excessive, and malformed ticket requests
+ok 10 - rejects fractional, zero, excessive, and malformed ticket requests
+  ---
+  duration_ms: 0.22225
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.54525
+
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: returns standardized errors for unknown routes
+ok 1 - returns standardized errors for unknown routes
+  ---
+  duration_ms: 27.657542
+  type: 'test'
+  ...
+# Subtest: rejects cross-origin requests that are not configured
+ok 2 - rejects cross-origin requests that are not configured
+  ---
+  duration_ms: 4.909625
+  type: 'test'
+  ...
+# Subtest: allows a configured frontend origin
+ok 3 - allows a configured frontend origin
+  ---
+  duration_ms: 1.385375
+  type: 'test'
+  ...
+# Subtest: maps a concurrent duplicate-email database error to a conflict
+ok 4 - maps a concurrent duplicate-email database error to a conflict
+  ---
+  duration_ms: 370.579875
+  type: 'test'
+  ...
+# Subtest: does not expose unexpected database errors to clients
+ok 5 - does not expose unexpected database errors to clients
+  ---
+  duration_ms: 3.291583
+  type: 'test'
+  ...
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 6 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 73.975875
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 7 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 10.530542
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 8 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 91.894833
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 9 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 405.561042
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 10 - rejects an email that is already registered
+  ---
+  duration_ms: 3.340042
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 11 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 1.994667
+  type: 'test'
+  ...
+# Subtest: rejects passwords longer than bcrypt's supported input size
+ok 12 - rejects passwords longer than bcrypt's supported input size
+  ---
+  duration_ms: 1.517542
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 13 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.210417
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 14 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 1.548834
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 15 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.33775
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 16 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 27.409583
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 17 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 7.49475
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 18 - rejects a token signed with a different secret
+  ---
+  duration_ms: 2.015708
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 19 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 38.897833
+  type: 'test'
+  ...
+# ◇ injected env (2) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 20 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.514041
+  type: 'test'
+  ...
+# Subtest: refuses to start without a MongoDB URI
+ok 21 - refuses to start without a MongoDB URI
+  ---
+  duration_ms: 0.087792
+  type: 'test'
+  ...
+# Subtest: admin-only event CRUD, ticket safety, listing, and status workflow
+ok 22 - admin-only event CRUD, ticket safety, listing, and status workflow
+  ---
+  duration_ms: 79.093292
+  type: 'test'
+  ...
+# Subtest: promotes an existing account by normalized email without a public endpoint
+ok 23 - promotes an existing account by normalized email without a public endpoint
+  ---
+  duration_ms: 0.945166
+  type: 'test'
+  ...
+# Subtest: rejects malformed or unknown accounts during admin promotion
+ok 24 - rejects malformed or unknown accounts during admin promotion
+  ---
+  duration_ms: 0.286583
+  type: 'test'
+  ...
+# Subtest: validates a booking snapshot and defaults its status to confirmed
+ok 25 - validates a booking snapshot and defaults its status to confirmed
+  ---
+  duration_ms: 9.409542
+  type: 'test'
+  ...
+# Subtest: rejects fractional tickets and totals inconsistent with the price snapshot
+ok 26 - rejects fractional tickets and totals inconsistent with the price snapshot
+  ---
+  duration_ms: 2.639375
+  type: 'test'
+  ...
+# Subtest: booking APIs require authentication and complete the client workflow
+ok 27 - booking APIs require authentication and complete the client workflow
+  ---
+  duration_ms: 41.688792
+  type: 'test'
+  ...
+# Subtest: books tickets transactionally and saves the price at booking time
+ok 28 - books tickets transactionally and saves the price at booking time
+  ---
+  duration_ms: 2.561
+  type: 'test'
+  ...
+# Subtest: rejects sold-out and over-limit orders without changing inventory
+ok 29 - rejects sold-out and over-limit orders without changing inventory
+  ---
+  duration_ms: 0.865583
+  type: 'test'
+  ...
+# Subtest: enforces the per-user maximum across multiple confirmed bookings
+ok 30 - enforces the per-user maximum across multiple confirmed bookings
+  ---
+  duration_ms: 0.521584
+  type: 'test'
+  ...
+# Subtest: cancels the owner's booking once and returns inventory
+ok 31 - cancels the owner's booking once and returns inventory
+  ---
+  duration_ms: 0.555458
+  type: 'test'
+  ...
+# Subtest: does not allow another user to cancel a booking
+ok 32 - does not allow another user to cancel a booking
+  ---
+  duration_ms: 0.384292
+  type: 'test'
+  ...
+# Subtest: rejects bookings after the deadline and cancellations after event start
+ok 33 - rejects bookings after the deadline and cancellations after event start
+  ---
+  duration_ms: 0.544083
+  type: 'test'
+  ...
+# Subtest: lists the authenticated user's bookings
+ok 34 - lists the authenticated user's bookings
+  ---
+  duration_ms: 0.344458
+  type: 'test'
+  ...
+# Subtest: validates ticket counts and optional ticket type selection
+ok 35 - validates ticket counts and optional ticket type selection
+  ---
+  duration_ms: 1.210583
+  type: 'test'
+  ...
+# Subtest: rejects fractional, zero, excessive, and malformed ticket requests
+ok 36 - rejects fractional, zero, excessive, and malformed ticket requests
+  ---
+  duration_ms: 0.563375
+  type: 'test'
+  ...
+# Subtest: accepts a valid event document with default booking limits
+ok 37 - accepts a valid event document with default booking limits
+  ---
+  duration_ms: 6.355
+  type: 'test'
+  ...
+# Subtest: rejects ticket capacities that do not add up to event capacity
+ok 38 - rejects ticket capacities that do not add up to event capacity
+  ---
+  duration_ms: 1.026166
+  type: 'test'
+  ...
+# Subtest: rejects invalid date order and sold counts beyond capacity
+ok 39 - rejects invalid date order and sold counts beyond capacity
+  ---
+  duration_ms: 1.423084
+  type: 'test'
+  ...
+# Subtest: rejects non-integer booking limits and non-HTTP event images
+ok 40 - rejects non-integer booking limits and non-HTTP event images
+  ---
+  duration_ms: 1.267417
+  type: 'test'
+  ...
+# Subtest: reports a missing ticket type name as a Mongoose validation error
+ok 41 - reports a missing ticket type name as a Mongoose validation error
+  ---
+  duration_ms: 0.691
+  type: 'test'
+  ...
+# Subtest: normalizes event input and initializes ticket availability
+ok 42 - normalizes event input and initializes ticket availability
+  ---
+  duration_ms: 2.279
+  type: 'test'
+  ...
+# Subtest: rejects event capacity that differs from ticket type capacity
+ok 43 - rejects event capacity that differs from ticket type capacity
+  ---
+  duration_ms: 0.2865
+  type: 'test'
+  ...
+# Subtest: rejects deadlines after the event starts and end times before start times
+ok 44 - rejects deadlines after the event starts and end times before start times
+  ---
+  duration_ms: 0.962917
+  type: 'test'
+  ...
+# Subtest: preserves sold tickets when ticket types are edited
+ok 45 - preserves sold tickets when ticket types are edited
+  ---
+  duration_ms: 0.667
+  type: 'test'
+  ...
+# Subtest: rejects reducing a ticket type below its sold count
+ok 46 - rejects reducing a ticket type below its sold count
+  ---
+  duration_ms: 0.478167
+  type: 'test'
+  ...
+# Subtest: parses bounded event listing filters and pagination
+ok 47 - parses bounded event listing filters and pagination
+  ---
+  duration_ms: 0.459209
+  type: 'test'
+  ...
+# Subtest: rejects invalid listing ranges and out-of-range pagination
+ok 48 - rejects invalid listing ranges and out-of-range pagination
+  ---
+  duration_ms: 0.383417
+  type: 'test'
+  ...
+# Subtest: rejects invalid booking limit updates instead of silently preserving defaults
+ok 49 - rejects invalid booking limit updates instead of silently preserving defaults
+  ---
+  duration_ms: 0.385208
+  type: 'test'
+  ...
+# Subtest: validates admin seat additions
+ok 50 - validates admin seat additions
+  ---
+  duration_ms: 0.50625
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 918.510667
+
+$ git diff --check
+terminal-commands.log:3623: trailing whitespace.
++
+terminal-commands.log:3625: trailing whitespace.
++
+
+$ npm test
+
+> tdd-kata@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: returns standardized errors for unknown routes
+ok 1 - returns standardized errors for unknown routes
+  ---
+  duration_ms: 27.778416
+  type: 'test'
+  ...
+# Subtest: rejects cross-origin requests that are not configured
+ok 2 - rejects cross-origin requests that are not configured
+  ---
+  duration_ms: 2.913042
+  type: 'test'
+  ...
+# Subtest: allows a configured frontend origin
+ok 3 - allows a configured frontend origin
+  ---
+  duration_ms: 1.338792
+  type: 'test'
+  ...
+# Subtest: maps a concurrent duplicate-email database error to a conflict
+ok 4 - maps a concurrent duplicate-email database error to a conflict
+  ---
+  duration_ms: 502.839375
+  type: 'test'
+  ...
+# Subtest: does not expose unexpected database errors to clients
+ok 5 - does not expose unexpected database errors to clients
+  ---
+  duration_ms: 8.520375
+  type: 'test'
+  ...
+# Subtest: logs in a user with valid credentials and returns a JWT
+ok 6 - logs in a user with valid credentials and returns a JWT
+  ---
+  duration_ms: 82.842167
+  type: 'test'
+  ...
+# Subtest: rejects incorrect credentials with a generic unauthorized response
+ok 7 - rejects incorrect credentials with a generic unauthorized response
+  ---
+  duration_ms: 7.193875
+  type: 'test'
+  ...
+# Subtest: returns a standardized 429 after too many authentication requests
+ok 8 - returns a standardized 429 after too many authentication requests
+  ---
+  duration_ms: 79.860625
+  type: 'test'
+  ...
+# Subtest: registers a user and returns a token without exposing the password
+ok 9 - registers a user and returns a token without exposing the password
+  ---
+  duration_ms: 512.534333
+  type: 'test'
+  ...
+# Subtest: rejects an email that is already registered
+ok 10 - rejects an email that is already registered
+  ---
+  duration_ms: 3.391208
+  type: 'test'
+  ...
+# Subtest: rejects invalid registration details without creating a user
+ok 11 - rejects invalid registration details without creating a user
+  ---
+  duration_ms: 2.887208
+  type: 'test'
+  ...
+# Subtest: rejects passwords longer than bcrypt's supported input size
+ok 12 - rejects passwords longer than bcrypt's supported input size
+  ---
+  duration_ms: 1.628042
+  type: 'test'
+  ...
+# Subtest: returns a client error for malformed JSON
+ok 13 - returns a client error for malformed JSON
+  ---
+  duration_ms: 2.261875
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the request body is missing
+ok 14 - returns a validation error when the request body is missing
+  ---
+  duration_ms: 2.141792
+  type: 'test'
+  ...
+# Subtest: returns a validation error when the JSON body is null
+ok 15 - returns a validation error when the JSON body is null
+  ---
+  duration_ms: 1.650042
+  type: 'test'
+  ...
+# Subtest: rejects a protected request when no bearer token is supplied
+ok 16 - rejects a protected request when no bearer token is supplied
+  ---
+  duration_ms: 39.046667
+  type: 'test'
+  ...
+# Subtest: accepts a valid token and exposes its subject to the protected route
+ok 17 - accepts a valid token and exposes its subject to the protected route
+  ---
+  duration_ms: 11.634125
+  type: 'test'
+  ...
+# Subtest: rejects a token signed with a different secret
+ok 18 - rejects a token signed with a different secret
+  ---
+  duration_ms: 9.2795
+  type: 'test'
+  ...
+# Subtest: allows admins and denies authenticated non-admin users
+ok 19 - allows admins and denies authenticated non-admin users
+  ---
+  duration_ms: 41.053416
+  type: 'test'
+  ...
+# ◇ injected env (2) from .env
+# Subtest: refuses to start with a JWT secret shorter than 32 bytes
+ok 20 - refuses to start with a JWT secret shorter than 32 bytes
+  ---
+  duration_ms: 0.819875
+  type: 'test'
+  ...
+# Subtest: refuses to start without a MongoDB URI
+ok 21 - refuses to start without a MongoDB URI
+  ---
+  duration_ms: 0.278292
+  type: 'test'
+  ...
+# Subtest: admin-only event CRUD, ticket safety, listing, and status workflow
+ok 22 - admin-only event CRUD, ticket safety, listing, and status workflow
+  ---
+  duration_ms: 96.12275
+  type: 'test'
+  ...
+# Subtest: promotes an existing account by normalized email without a public endpoint
+ok 23 - promotes an existing account by normalized email without a public endpoint
+  ---
+  duration_ms: 0.69225
+  type: 'test'
+  ...
+# Subtest: rejects malformed or unknown accounts during admin promotion
+ok 24 - rejects malformed or unknown accounts during admin promotion
+  ---
+  duration_ms: 0.255709
+  type: 'test'
+  ...
+# Subtest: validates a booking snapshot and defaults its status to confirmed
+ok 25 - validates a booking snapshot and defaults its status to confirmed
+  ---
+  duration_ms: 5.438834
+  type: 'test'
+  ...
+# Subtest: rejects fractional tickets and totals inconsistent with the price snapshot
+ok 26 - rejects fractional tickets and totals inconsistent with the price snapshot
+  ---
+  duration_ms: 2.848375
+  type: 'test'
+  ...
+# Subtest: booking APIs require authentication and complete the client workflow
+ok 27 - booking APIs require authentication and complete the client workflow
+  ---
+  duration_ms: 38.45225
+  type: 'test'
+  ...
+# Subtest: books tickets transactionally and saves the price at booking time
+ok 28 - books tickets transactionally and saves the price at booking time
+  ---
+  duration_ms: 1.802417
+  type: 'test'
+  ...
+# Subtest: rejects sold-out and over-limit orders without changing inventory
+ok 29 - rejects sold-out and over-limit orders without changing inventory
+  ---
+  duration_ms: 0.916125
+  type: 'test'
+  ...
+# Subtest: enforces the per-user maximum across multiple confirmed bookings
+ok 30 - enforces the per-user maximum across multiple confirmed bookings
+  ---
+  duration_ms: 0.946833
+  type: 'test'
+  ...
+# Subtest: requires explicit selection when an event has multiple ticket types
+ok 31 - requires explicit selection when an event has multiple ticket types
+  ---
+  duration_ms: 0.22475
+  type: 'test'
+  ...
+# Subtest: cancels the owner's booking once and returns inventory
+ok 32 - cancels the owner's booking once and returns inventory
+  ---
+  duration_ms: 0.37075
+  type: 'test'
+  ...
+# Subtest: does not allow another user to cancel a booking
+ok 33 - does not allow another user to cancel a booking
+  ---
+  duration_ms: 0.376708
+  type: 'test'
+  ...
+# Subtest: rejects bookings after the deadline and cancellations after event start
+ok 34 - rejects bookings after the deadline and cancellations after event start
+  ---
+  duration_ms: 0.75525
+  type: 'test'
+  ...
+# Subtest: lists the authenticated user's bookings
+ok 35 - lists the authenticated user's bookings
+  ---
+  duration_ms: 0.367208
+  type: 'test'
+  ...
+# Subtest: validates ticket counts and optional ticket type selection
+ok 36 - validates ticket counts and optional ticket type selection
+  ---
+  duration_ms: 0.650959
+  type: 'test'
+  ...
+# Subtest: rejects fractional, zero, excessive, and malformed ticket requests
+ok 37 - rejects fractional, zero, excessive, and malformed ticket requests
+  ---
+  duration_ms: 0.240625
+  type: 'test'
+  ...
+# Subtest: accepts a valid event document with default booking limits
+ok 38 - accepts a valid event document with default booking limits
+  ---
+  duration_ms: 5.899625
+  type: 'test'
+  ...
+# Subtest: rejects ticket capacities that do not add up to event capacity
+ok 39 - rejects ticket capacities that do not add up to event capacity
+  ---
+  duration_ms: 1.283625
+  type: 'test'
+  ...
+# Subtest: rejects invalid date order and sold counts beyond capacity
+ok 40 - rejects invalid date order and sold counts beyond capacity
+  ---
+  duration_ms: 0.965334
+  type: 'test'
+  ...
+# Subtest: rejects non-integer booking limits and non-HTTP event images
+ok 41 - rejects non-integer booking limits and non-HTTP event images
+  ---
+  duration_ms: 1.695292
+  type: 'test'
+  ...
+# Subtest: reports a missing ticket type name as a Mongoose validation error
+ok 42 - reports a missing ticket type name as a Mongoose validation error
+  ---
+  duration_ms: 0.751625
+  type: 'test'
+  ...
+# Subtest: normalizes event input and initializes ticket availability
+ok 43 - normalizes event input and initializes ticket availability
+  ---
+  duration_ms: 2.213459
+  type: 'test'
+  ...
+# Subtest: rejects event capacity that differs from ticket type capacity
+ok 44 - rejects event capacity that differs from ticket type capacity
+  ---
+  duration_ms: 0.364334
+  type: 'test'
+  ...
+# Subtest: rejects deadlines after the event starts and end times before start times
+ok 45 - rejects deadlines after the event starts and end times before start times
+  ---
+  duration_ms: 1.340292
+  type: 'test'
+  ...
+# Subtest: preserves sold tickets when ticket types are edited
+ok 46 - preserves sold tickets when ticket types are edited
+  ---
+  duration_ms: 0.5485
+  type: 'test'
+  ...
+# Subtest: rejects reducing a ticket type below its sold count
+ok 47 - rejects reducing a ticket type below its sold count
+  ---
+  duration_ms: 0.467792
+  type: 'test'
+  ...
+# Subtest: parses bounded event listing filters and pagination
+ok 48 - parses bounded event listing filters and pagination
+  ---
+  duration_ms: 0.369833
+  type: 'test'
+  ...
+# Subtest: rejects invalid listing ranges and out-of-range pagination
+ok 49 - rejects invalid listing ranges and out-of-range pagination
+  ---
+  duration_ms: 0.411792
+  type: 'test'
+  ...
+# Subtest: rejects invalid booking limit updates instead of silently preserving defaults
+ok 50 - rejects invalid booking limit updates instead of silently preserving defaults
+  ---
+  duration_ms: 0.46775
+  type: 'test'
+  ...
+# Subtest: validates admin seat additions
+ok 51 - validates admin seat additions
+  ---
+  duration_ms: 0.742417
+  type: 'test'
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1093.473208
+
+$ sed -i  -E s/[[:space:]]+\$// terminal-commands.log
+$ git diff --check
+
+$ git add client booking backend files only
+$ git diff --cached --check
+$ git commit -m "feat: add client event booking backend" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+$ git push origin main
+$ git status --short --branch

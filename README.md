@@ -144,8 +144,8 @@ ISO 8601 date-times with an explicit timezone.
 Event codes are unique and normalized to uppercase. Event capacity must equal
 the sum of ticket-type capacities. Prices are non-negative with at most two
 decimal places. Ticket availability and aggregate availability are returned
-with event details; `sold` is managed by the future booking workflow and cannot
-be changed through admin event updates.
+with event details; `sold` is managed by booking activity and cannot be changed
+through admin event updates.
 
 ### Routes
 
@@ -181,8 +181,44 @@ removed, and events with sold tickets cannot be deleted. Event updates use
 optimistic concurrency so a stale edit returns `409` instead of overwriting a
 concurrent change.
 
-The admin API manages event information only. User registration and ticket
-booking endpoints are not part of this module.
+## Client event and booking API
+
+`GET /api/events` and `GET /api/events/search` return only upcoming, published
+events. Search accepts `search`, `venue`, `category`, `startDate`, `endDate`,
+`minPrice`, and `maxPrice`, along with the pagination and sorting parameters
+listed above. Public event details are available at `GET /api/events/:eventId`.
+
+### Book tickets
+
+`POST /api/events/:eventId/book` requires a bearer token. For events with one
+ticket type, send:
+
+```json
+{ "tickets": 2 }
+```
+
+For events with several ticket types, select the type explicitly:
+
+```json
+{
+  "ticketTypeId": "ticket-type-id-from-the-event-response",
+  "tickets": 2
+}
+```
+
+The API rejects non-integer or unavailable quantities, bookings after the
+registration deadline or event start, and requests that exceed the event's
+per-order or per-user booking limits. Inventory updates and booking creation
+run in a MongoDB transaction; configure MongoDB as a replica set (Atlas
+clusters support this) for booking transactions.
+
+### My bookings and cancellation
+
+`GET /api/bookings/me` returns the authenticated user's bookings.
+`POST /api/bookings/:bookingId/cancel` cancels that user's booking before the
+event starts. Cancelling restores the tickets to the selected ticket type.
+Only the booking owner can cancel, and a cancelled booking cannot be cancelled
+again.
 
 ## My AI Usage
 
