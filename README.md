@@ -89,6 +89,101 @@ Protected routes can use `createRequireAuth` from `src/middleware/requireAuth.js
 and apply `requireRole("admin")` after authentication for admin-only operations.
 Admin role assignment is not exposed through public registration.
 
+## Admin event management API
+
+Every endpoint under `/api/admin/events` requires a bearer JWT for an account
+with the `admin` role. Public registration always creates a regular user. To
+promote an existing account, set the database and JWT environment variables in
+`.env`, register that account, then run:
+
+```sh
+npm run admin:promote -- admin@example.com
+```
+
+This command updates only the matching account's role; there is no public
+admin-promotion endpoint. Log in again after promotion to receive a token with
+the admin role.
+
+### Create an event
+
+`POST /api/events` (admin only)
+
+Events are created as drafts. Publish or cancel them through the status
+endpoint after creation. Start, end, and registration deadline values must be
+ISO 8601 date-times with an explicit timezone.
+
+```json
+{
+  "eventCode": "TECH-SUMMIT-2027",
+  "title": "Technology Summit",
+  "description": "A conference about technology.",
+  "category": "technology",
+  "startsAt": "2027-06-10T09:00:00Z",
+  "endsAt": "2027-06-10T17:00:00Z",
+  "registrationDeadline": "2027-06-09T23:59:00Z",
+  "venue": {
+    "name": "Central Hall",
+    "address": "10 Main Street",
+    "city": "London",
+    "country": "United Kingdom"
+  },
+  "images": ["https://example.com/events/technology-summit.jpg"],
+  "capacity": 150,
+  "ticketTypes": [
+    { "name": "General", "price": 49.99, "capacity": 100 },
+    { "name": "VIP", "price": 129.99, "capacity": 50 }
+  ],
+  "bookingLimits": {
+    "minPerOrder": 1,
+    "maxPerOrder": 5,
+    "maxPerUser": 10
+  }
+}
+```
+
+Event codes are unique and normalized to uppercase. Event capacity must equal
+the sum of ticket-type capacities. Prices are non-negative with at most two
+decimal places. Ticket availability and aggregate availability are returned
+with event details; `sold` is managed by the future booking workflow and cannot
+be changed through admin event updates.
+
+### Routes
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/events` | List upcoming published events (public) |
+| `GET` | `/api/events/search` | Search and filter upcoming published events (public) |
+| `GET` | `/api/events/:eventId` | Retrieve a published event (public) |
+| `POST` | `/api/events` | Create a draft event (admin only) |
+| `PUT` | `/api/events/:eventId` | Update event details and ticket types (admin only) |
+| `PATCH` | `/api/events/:eventId/status` | Publish, cancel, or complete an event (admin only) |
+| `POST` | `/api/events/:eventId/add-seats` | Increase event capacity (admin only) |
+| `DELETE` | `/api/events/:eventId` | Delete an event with no sold tickets (admin only) |
+
+The admin-only `/api/admin/events` routes are retained for existing admin
+clients. Public listings support `page`, `limit` (maximum 100), `search`,
+`venue`, `category`, `startDate`, `endDate`, `minPrice`, `maxPrice`, `sortBy`, and
+`sortOrder`. `sortBy` accepts `startsAt`, `createdAt`, `title`, `category`, or
+`price`; `sortOrder` accepts `asc` or `desc`. Date filters use the same
+timezone-explicit ISO format as event dates.
+
+To add seats, send `{ "seats": 50 }` to the add-seats route. For events with
+multiple ticket types, also provide `ticketTypeId`; for a single ticket type,
+it is selected automatically. Added seats increase both that ticket type's
+capacity and the event's total capacity.
+
+Status transitions are `draft -> published|cancelled`,
+`published -> cancelled|completed`. Publishing requires a future start time
+and an open registration deadline; completion is allowed only after the event
+ends. Cancelled and completed events are terminal. Ticket-type capacities
+cannot be reduced below tickets sold, ticket types with sold tickets cannot be
+removed, and events with sold tickets cannot be deleted. Event updates use
+optimistic concurrency so a stale edit returns `409` instead of overwriting a
+concurrent change.
+
+The admin API manages event information only. User registration and ticket
+booking endpoints are not part of this module.
+
 ## My AI Usage
 
 GitHub Copilot in VS Code was used to inspect the assessment requirements, shape

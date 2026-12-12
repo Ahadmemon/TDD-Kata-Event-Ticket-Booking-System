@@ -24,6 +24,13 @@ function normalizeError(error) {
     return new ApiError(413, "Request body is too large.");
   }
 
+  if (error instanceof mongoose.Error.VersionError) {
+    return new ApiError(
+      409,
+      "This event was changed by another request. Reload it and try again.",
+    );
+  }
+
   if (error instanceof mongoose.Error.ValidationError) {
     return new ApiError(
       400,
