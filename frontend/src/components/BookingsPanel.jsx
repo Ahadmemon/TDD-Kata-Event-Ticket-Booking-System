@@ -12,8 +12,14 @@ import {
 import { apiRequest, getApiErrorMessage } from "../api";
 import { formatCurrency, formatDateTime } from "../formatters";
 import useCurrentTime from "../useCurrentTime";
+import ReviewPanel from "./ReviewPanel";
 
-export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
+export default function BookingsPanel({
+  token,
+  onNotice,
+  onSessionExpired,
+  onNotificationsChanged,
+}) {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -74,6 +80,7 @@ export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
             : item,
         ),
       );
+      await onNotificationsChanged?.();
       onNotice("Booking cancelled. Your tickets are available again.");
     } catch (requestError) {
       if (requestError.status === 401) onSessionExpired();
@@ -87,10 +94,10 @@ export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
     <main className="mx-auto w-full max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
       <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#78913c]">
+          <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#7c3aed]">
             Your plans, all in one place
           </p>
-          <h1 className="text-4xl font-black tracking-[-0.06em] text-[#163d36] sm:text-5xl">
+          <h1 className="text-4xl font-black tracking-[-0.06em] text-[#171738] sm:text-5xl">
             My tickets
           </h1>
           <p className="mt-3 max-w-lg text-sm leading-6 text-slate-500">
@@ -98,7 +105,7 @@ export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
             calendar ready.
           </p>
         </div>
-        <div className="flex items-center gap-2 rounded-2xl border border-[#dfe8d8] bg-white px-4 py-3 text-sm font-bold text-[#557760]">
+        <div className="flex items-center gap-2 rounded-2xl border border-[#e0e7ff] bg-white px-4 py-3 text-sm font-bold text-[#6366f1]">
           <Ticket size={17} />
           {bookings.length} {bookings.length === 1 ? "booking" : "bookings"}
         </div>
@@ -132,7 +139,7 @@ export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
         </div>
       ) : bookings.length === 0 ? (
         <section className="rounded-[2rem] border border-dashed border-slate-300 bg-white/70 px-6 py-16 text-center">
-          <span className="mx-auto mb-5 grid size-16 place-items-center rounded-3xl bg-[#eaf1e4] text-[#517052]">
+          <span className="mx-auto mb-5 grid size-16 place-items-center rounded-3xl bg-[#eef2ff] text-[#4f46e5]">
             <CalendarDays size={28} />
           </span>
           <h2 className="text-2xl font-black tracking-tight text-slate-800">
@@ -154,11 +161,11 @@ export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
 
             return (
               <article
-                className="grid gap-5 rounded-[1.65rem] border border-slate-200/80 bg-white p-5 shadow-[0_10px_35px_-28px_rgba(16,54,46,0.35)] sm:grid-cols-[1fr_auto] sm:items-center sm:p-6"
+                className="grid gap-5 rounded-[1.65rem] border border-slate-200/80 bg-white p-5 shadow-[0_10px_35px_-28px_rgba(30,27,75,0.14)] sm:grid-cols-[1fr_auto] sm:items-center sm:p-6"
                 key={booking.id}
               >
                 <div className="flex items-start gap-4">
-                  <span className="hidden size-14 shrink-0 place-items-center rounded-2xl bg-[#edf3e8] text-[#52735c] sm:grid">
+                  <span className="hidden size-14 shrink-0 place-items-center rounded-2xl bg-[#eef2ff] text-[#6366f1] sm:grid">
                     <Ticket size={23} />
                   </span>
                   <div className="min-w-0">
@@ -187,34 +194,39 @@ export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
                     <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
                       {event?.startsAt && (
                         <span className="inline-flex items-center gap-1.5">
-                          <CalendarDays size={14} className="text-[#749176]" />
+                          <CalendarDays size={14} className="text-[#818cf8]" />
                           {formatDateTime(event.startsAt)}
                         </span>
                       )}
                       {event?.venue?.name && (
                         <span className="inline-flex items-center gap-1.5">
-                          <MapPin size={14} className="text-[#749176]" />
+                          <MapPin size={14} className="text-[#818cf8]" />
                           {event.venue.name}
                         </span>
                       )}
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock3 size={14} className="text-[#749176]" />
+                        <Clock3 size={14} className="text-[#818cf8]" />
                         Booked {formatDateTime(booking.bookedAt)}
                       </span>
                     </div>
+                    {booking.attendees?.length > 0 && (
+                      <p className="mt-3 text-xs leading-5 text-slate-500">
+                        Attendees: {booking.attendees.map((attendee) => `${attendee.name} (${attendee.age})`).join(", ")}
+                      </p>
+                    )}
                   </div>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4 sm:justify-end sm:border-0 sm:pt-0">
                   <div className="sm:text-right">
                     <p className="text-sm font-black text-slate-800">
-                      {booking.tickets} × {formatCurrency(booking.unitPrice)}
+                      {booking.tickets} × {formatCurrency(booking.unitPrice, booking.currency)}
                     </p>
                     <p className="mt-1 text-xs font-semibold text-slate-400">
                       {booking.ticketTypeName}
                     </p>
-                    <p className="mt-1 text-base font-black text-[#285a4d]">
-                      {formatCurrency(booking.totalPrice)}
+                    <p className="mt-1 text-base font-black text-[#4f46e5]">
+                      {formatCurrency(booking.totalPrice, booking.currency)}
                     </p>
                   </div>
                   {canCancel ? (
@@ -233,6 +245,17 @@ export default function BookingsPanel({ token, onNotice, onSessionExpired }) {
                     </span>
                   ) : null}
                 </div>
+                {booking.status === "confirmed" &&
+                  event?.endsAt &&
+                  new Date(event.endsAt).getTime() <= now && (
+                    <div className="sm:col-span-2">
+                      <ReviewPanel
+                        eventId={booking.eventId}
+                        onSessionExpired={onSessionExpired}
+                        token={token}
+                      />
+                    </div>
+                  )}
               </article>
             );
           })}

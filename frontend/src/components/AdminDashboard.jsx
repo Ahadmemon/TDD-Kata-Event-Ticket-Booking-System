@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -16,19 +17,22 @@ import { apiRequest, getApiErrorMessage } from "../api";
 import { formatCurrency, formatDateTime } from "../formatters";
 import EventForm from "./EventForm";
 import useCurrentTime from "../useCurrentTime";
+import ReviewModerationPanel from "./ReviewModerationPanel";
+import AdminUsersPanel from "./AdminUsersPanel";
+import AdminBookingsPanel from "./AdminBookingsPanel";
 
 function StatCard({ label, value, icon: Icon, detail }) {
   return (
-    <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_10px_30px_-28px_rgba(16,54,46,0.35)]">
+    <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_10px_30px_-28px_rgba(30,27,75,0.14)]">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-bold text-slate-400">{label}</p>
-          <p className="mt-2 text-3xl font-black tracking-[-0.06em] text-[#163d36]">
+          <p className="mt-2 text-3xl font-black tracking-[-0.06em] text-[#171738]">
             {value}
           </p>
           <p className="mt-1 text-[11px] font-semibold text-slate-400">{detail}</p>
         </div>
-        <span className="grid size-10 place-items-center rounded-xl bg-[#edf3e8] text-[#52735c]">
+        <span className="grid size-10 place-items-center rounded-xl bg-[#eef2ff] text-[#6366f1]">
           <Icon size={19} />
         </span>
       </div>
@@ -54,7 +58,7 @@ function AddSeats({ event, onAdd, busy }) {
     <form className="grid gap-3 sm:grid-cols-[1fr_150px_auto]" onSubmit={submit}>
       {event.ticketTypes?.length > 1 ? (
         <select
-          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-[#527c55]"
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-[#6366f1]"
           onChange={(change) => setTicketTypeId(change.target.value)}
           required
           value={ticketTypeId}
@@ -72,7 +76,7 @@ function AddSeats({ event, onAdd, busy }) {
         </p>
       )}
       <input
-        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-[#527c55]"
+        className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs font-bold text-slate-700 outline-none focus:border-[#6366f1]"
         min="1"
         onChange={(change) => setSeats(change.target.value)}
         placeholder="Number of seats"
@@ -81,7 +85,7 @@ function AddSeats({ event, onAdd, busy }) {
         value={seats}
       />
       <button
-        className="rounded-xl bg-[#163d36] px-4 py-2.5 text-xs font-black text-white transition hover:bg-[#20574c] disabled:opacity-50"
+        className="rounded-xl bg-[#171738] px-4 py-2.5 text-xs font-black text-white transition hover:bg-[#3836a8] disabled:opacity-50"
         disabled={busy}
         type="submit"
       >
@@ -91,7 +95,17 @@ function AddSeats({ event, onAdd, busy }) {
   );
 }
 
-function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) {
+function EventRow({
+  event,
+  now,
+  onEdit,
+  onStatus,
+  onDelete,
+  onAddSeats,
+  busy,
+  canManage,
+}) {
+  const reduceMotion = useReducedMotion();
   const sold = event.sold ?? 0;
   const canComplete =
     now > 0 &&
@@ -103,11 +117,18 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
     new Date(event.startsAt).getTime() > now;
 
   return (
-    <article className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_10px_30px_-28px_rgba(16,54,46,0.35)] sm:p-6">
+    <motion.article
+      className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_10px_30px_-28px_rgba(30,27,75,0.14)] sm:p-6"
+      initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
+      transition={{ duration: 0.3, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.2 }}
+      whileHover={reduceMotion ? undefined : { y: -3 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+    >
       <div className="flex flex-col justify-between gap-5 xl:flex-row xl:items-center">
         <div className="min-w-0 flex-1">
           <div className="mb-2 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#edf3e8] px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-[#52735c]">
+            <span className="rounded-full bg-[#eef2ff] px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-[#6366f1]">
               {event.category}
             </span>
             <span
@@ -132,18 +153,18 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
           </h3>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays size={14} className="text-[#749176]" />
+              <CalendarDays size={14} className="text-[#818cf8]" />
               {formatDateTime(event.startsAt)}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Clock3 size={14} className="text-[#749176]" />
+              <Clock3 size={14} className="text-[#818cf8]" />
               {event.venue?.name}
               {event.venue?.city ? ` · ${event.venue.city}` : ""}
             </span>
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-3 rounded-xl bg-[#f7f9f5] p-3 xl:min-w-64">
+        <div className="grid grid-cols-3 gap-3 rounded-xl bg-[#f1f5f9] p-3 xl:min-w-64">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Tickets
@@ -156,7 +177,7 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
             <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
               Available
             </p>
-            <p className="mt-1 text-sm font-black text-[#285a4d]">
+            <p className="mt-1 text-sm font-black text-[#4f46e5]">
               {event.availableCapacity}
             </p>
           </div>
@@ -167,15 +188,16 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
             <p className="mt-1 text-sm font-black text-slate-800">
               {formatCurrency(
                 Math.min(...(event.ticketTypes || []).map((ticket) => ticket.price)),
+                event.currency,
               )}
             </p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-2 xl:justify-end">
-          {["draft", "published"].includes(event.status) && (
+          {canManage && ["draft", "published"].includes(event.status) && (
             <button
-              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-black text-slate-600 transition hover:border-[#527c55] hover:text-[#285a4d]"
+              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-black text-slate-600 transition hover:border-[#6366f1] hover:text-[#4f46e5]"
               disabled={busy}
               onClick={() => onEdit(event)}
               type="button"
@@ -183,9 +205,9 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
               Edit
             </button>
           )}
-          {event.status === "draft" && (
+          {canManage && event.status === "draft" && (
             <button
-              className="rounded-xl bg-[#c8f16b] px-3.5 py-2.5 text-xs font-black text-[#183b32] transition hover:bg-[#b9e65b]"
+              className="rounded-xl bg-[#fbbf24] px-3.5 py-2.5 text-xs font-black text-[#183b32] transition hover:bg-[#f59e0b]"
               disabled={busy}
               onClick={() => onStatus(event, "published")}
               type="button"
@@ -193,7 +215,7 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
               Publish
             </button>
           )}
-          {["draft", "published"].includes(event.status) && (
+          {canManage && ["draft", "published"].includes(event.status) && (
             <button
               className="rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-xs font-black text-rose-600 transition hover:bg-rose-50"
               disabled={busy}
@@ -203,9 +225,9 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
               Cancel event
             </button>
           )}
-          {event.status === "published" && (
+          {canManage && event.status === "published" && (
             <button
-              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-black text-slate-600 transition hover:border-[#527c55] hover:text-[#285a4d] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-black text-slate-600 transition hover:border-[#6366f1] hover:text-[#4f46e5] disabled:cursor-not-allowed disabled:opacity-40"
               disabled={!canComplete || busy}
               onClick={() => onStatus(event, "completed")}
               title={canComplete ? "Mark as completed" : "Available after the event ends"}
@@ -214,7 +236,7 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
               Complete
             </button>
           )}
-          <button
+          {canManage && <button
             aria-label={`Delete ${event.title}`}
             className="grid size-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
             disabled={sold > 0 || busy}
@@ -223,18 +245,18 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
             type="button"
           >
             <Trash2 size={15} />
-          </button>
+          </button>}
         </div>
       </div>
 
-      {canAddSeats && (
+      {canManage && canAddSeats && (
         <details className="group mt-5 border-t border-slate-100 pt-4">
-          <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-black text-[#52735c] hover:text-[#163d36]">
+          <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-black text-[#6366f1] hover:text-[#171738]">
             <Plus size={14} />
             Add more seats
             <ArrowDownRight className="ml-auto transition group-open:rotate-[-45deg]" size={15} />
           </summary>
-          <div className="mt-4 rounded-xl bg-[#f7f9f5] p-4">
+          <div className="mt-4 rounded-xl bg-[#f1f5f9] p-4">
             <AddSeats
               busy={busy}
               event={event}
@@ -243,11 +265,16 @@ function EventRow({ event, now, onEdit, onStatus, onDelete, onAddSeats, busy }) 
           </div>
         </details>
       )}
-    </article>
+    </motion.article>
   );
 }
 
-export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
+export default function AdminDashboard({
+  token,
+  user,
+  onNotice,
+  onSessionExpired,
+}) {
   const now = useCurrentTime();
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -255,6 +282,9 @@ export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
   const [busyEventId, setBusyEventId] = useState("");
   const [error, setError] = useState("");
   const [formEvent, setFormEvent] = useState(undefined);
+  const [section, setSection] = useState("events");
+  const canManageEvents = user?.role === "admin";
+  const canManageReviews = user?.role === "admin";
 
   const fetchEvents = useCallback(async () => {
     const data = await apiRequest(
@@ -403,6 +433,57 @@ export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
     );
   }
 
+  if (section === "reviews" && canManageReviews) {
+    return (
+      <main className="mx-auto w-full max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#7c3aed]">
+              Attendee feedback
+            </p>
+            <h1 className="text-4xl font-black tracking-[-0.06em] text-[#171738]">
+              Review moderation
+            </h1>
+          </div>
+          <button
+            className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-600"
+            onClick={() => setSection("events")}
+            type="button"
+          >
+            Back to events
+          </button>
+        </div>
+        <ReviewModerationPanel
+          onNotice={onNotice}
+          onSessionExpired={onSessionExpired}
+          token={token}
+        />
+      </main>
+    );
+  }
+
+  if (section === "users" && canManageEvents) {
+    return (
+      <AdminUsersPanel
+        onBack={() => setSection("events")}
+        onNotice={onNotice}
+        onSessionExpired={onSessionExpired}
+        token={token}
+      />
+    );
+  }
+
+  if (section === "bookings" && canManageEvents) {
+    return (
+      <AdminBookingsPanel
+        onBack={() => setSection("events")}
+        onNotice={onNotice}
+        onSessionExpired={onSessionExpired}
+        token={token}
+      />
+    );
+  }
+
   const publishedCount = events.filter((event) => event.status === "published").length;
   const ticketCount = events.reduce((total, event) => total + (event.sold || 0), 0);
   const seatCount = events.reduce((total, event) => total + event.capacity, 0);
@@ -411,10 +492,10 @@ export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
     <main className="mx-auto w-full max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
       <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
         <div>
-          <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#78913c]">
+          <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#7c3aed]">
             Your events, in good hands
           </p>
-          <h1 className="text-4xl font-black tracking-[-0.06em] text-[#163d36] sm:text-5xl">
+          <h1 className="text-4xl font-black tracking-[-0.06em] text-[#171738] sm:text-5xl">
             Event studio
           </h1>
           <p className="mt-3 max-w-lg text-sm leading-6 text-slate-500">
@@ -423,25 +504,55 @@ export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600 transition hover:border-[#527c55] hover:text-[#285a4d]"
+          {canManageReviews && (
+            <button
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600 transition hover:border-[#6366f1] hover:text-[#4f46e5]"
+              onClick={() => setSection("reviews")}
+              type="button"
+            >
+              Reviews
+            </button>
+          )}
+          {canManageEvents && (
+            <button
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600 transition hover:border-[#6366f1] hover:text-[#4f46e5]"
+              onClick={() => setSection("users")}
+              type="button"
+            >
+              <UsersRound size={15} />
+              Users
+            </button>
+          )}
+          {canManageEvents && (
+            <button
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600 transition hover:border-[#6366f1] hover:text-[#4f46e5]"
+              onClick={() => setSection("bookings")}
+              type="button"
+            >
+              <Ticket size={15} />
+              Bookings
+            </button>
+          )}
+          {canManageEvents && <button
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-black text-slate-600 transition hover:border-[#6366f1] hover:text-[#4f46e5]"
             onClick={reloadEvents}
             type="button"
           >
             <RefreshCw size={15} />
             Refresh
-          </button>
-          <button
-            className="inline-flex items-center gap-2 rounded-xl bg-[#163d36] px-5 py-3 text-xs font-black text-white shadow-lg shadow-[#163d36]/15 transition hover:-translate-y-0.5 hover:bg-[#20574c]"
-            onClick={() => setFormEvent(null)}
-            type="button"
-          >
-            <Plus size={16} />
-            Create event
-          </button>
+          </button>}
+          {canManageEvents && (
+            <button
+              className="inline-flex items-center gap-2 rounded-xl bg-[#171738] px-5 py-3 text-xs font-black text-white shadow-lg shadow-[#171738]/15 transition hover:-translate-y-0.5 hover:bg-[#3836a8]"
+              onClick={() => setFormEvent(null)}
+              type="button"
+            >
+              <Plus size={16} />
+              Create event
+            </button>
+          )}
         </div>
       </div>
-
       <div className="mb-8 grid gap-3 sm:grid-cols-3">
         <StatCard
           detail={`${events.length} total in your workspace`}
@@ -490,7 +601,7 @@ export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
         </div>
       ) : events.length === 0 ? (
         <section className="rounded-[2rem] border border-dashed border-slate-300 bg-white/70 px-6 py-16 text-center">
-          <span className="mx-auto mb-5 grid size-16 place-items-center rounded-3xl bg-[#eaf1e4] text-[#517052]">
+          <span className="mx-auto mb-5 grid size-16 place-items-center rounded-3xl bg-[#eef2ff] text-[#4f46e5]">
             <Ticket size={28} />
           </span>
           <h2 className="text-2xl font-black tracking-tight text-slate-800">
@@ -501,7 +612,7 @@ export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
             ready for guests.
           </p>
           <button
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#163d36] px-5 py-3 text-xs font-black text-white"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#171738] px-5 py-3 text-xs font-black text-white"
             onClick={() => setFormEvent(null)}
             type="button"
           >
@@ -521,6 +632,7 @@ export default function AdminDashboard({ token, onNotice, onSessionExpired }) {
               onDelete={deleteEvent}
               onEdit={setFormEvent}
               onStatus={changeStatus}
+              canManage={canManageEvents}
             />
           ))}
         </div>

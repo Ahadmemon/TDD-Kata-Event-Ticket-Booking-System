@@ -1,34 +1,17 @@
 {
-  "name": "tdd-kata",
+  "name": "event-ticket-booking-system",
   "version": "1.0.0",
-  "description": "Event Ticket booking system",
-  "main": "src/app.js",
+  "private": true,
+  "description": "Event ticket booking system",
+  "main": "backend/src/app.js",
   "scripts": {
-    "test": "node --test",
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "admin:promote": "node src/scripts/promoteAdmin.js",
+    "test": "npm --prefix backend test",
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "admin:promote": "npm --prefix backend run admin:promote --",
+    "notifications:send-reminders": "npm --prefix backend run notifications:send-reminders",
     "frontend:dev": "npm --prefix frontend run dev",
-    "frontend:build": "npm --prefix frontend run build"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Ahadmemon/TDD-Kata-Event-Ticket-Booking-System.git"
-  },
-  "author": "AM",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Ahadmemon/TDD-Kata-Event-Ticket-Booking-System/issues"
-  },
-  "homepage": "https://github.com/Ahadmemon/TDD-Kata-Event-Ticket-Booking-System#readme",
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "express-rate-limit": "^8.7.6",
-    "jsonwebtoken": "^9.0.3",
-    "mongodb": "^7.10.0",
-    "mongoose": "^9.13.4"
+    "frontend:build": "npm --prefix frontend run build",
+    "frontend:lint": "npm --prefix frontend run lint"
   }
 }

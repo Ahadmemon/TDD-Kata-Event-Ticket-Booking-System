@@ -6,6 +6,7 @@ import {
   Save,
   Trash2,
 } from "lucide-react";
+import { currencyCodes } from "../formatters";
 
 function toLocalDateTime(value) {
   const date = value ? new Date(value) : new Date();
@@ -20,6 +21,7 @@ function defaultForm(event) {
       title: event.title,
       description: event.description || "",
       category: event.category,
+      currency: event.currency || "USD",
       startsAt: toLocalDateTime(event.startsAt),
       endsAt: toLocalDateTime(event.endsAt),
       registrationDeadline: toLocalDateTime(event.registrationDeadline),
@@ -43,6 +45,10 @@ function defaultForm(event) {
         maxPerOrder: String(event.bookingLimits?.maxPerOrder ?? 10),
         maxPerUser: String(event.bookingLimits?.maxPerUser ?? 10),
       },
+      ageRestriction: {
+        minAge: event.ageRestriction?.minAge ?? "",
+        maxAge: event.ageRestriction?.maxAge ?? "",
+      },
     };
   }
 
@@ -54,6 +60,7 @@ function defaultForm(event) {
     title: "",
     description: "",
     category: "concert",
+    currency: "INR",
     startsAt: toLocalDateTime(startsAt),
     endsAt: toLocalDateTime(endsAt),
     registrationDeadline: toLocalDateTime(deadline),
@@ -69,6 +76,7 @@ function defaultForm(event) {
       },
     ],
     bookingLimits: { minPerOrder: "1", maxPerOrder: "10", maxPerUser: "10" },
+    ageRestriction: { minAge: "", maxAge: "" },
   };
 }
 
@@ -84,7 +92,7 @@ function Field({ label, className = "", children }) {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#527c55] focus:ring-4 focus:ring-[#527c55]/10";
+  "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm font-medium text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#6366f1] focus:ring-4 focus:ring-[#6366f1]/10";
 
 export default function EventForm({ event, busy, onCancel, onSubmit }) {
   const [form, setForm] = useState(() => defaultForm(event));
@@ -144,6 +152,7 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
       title: form.title.trim(),
       description: form.description.trim(),
       category: form.category.trim(),
+      currency: form.currency,
       startsAt: new Date(form.startsAt).toISOString(),
       endsAt: new Date(form.endsAt).toISOString(),
       registrationDeadline: new Date(form.registrationDeadline).toISOString(),
@@ -164,6 +173,10 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
         maxPerOrder: Number(form.bookingLimits.maxPerOrder),
         maxPerUser: Number(form.bookingLimits.maxPerUser),
       },
+      ageRestriction: {
+        minAge: form.ageRestriction.minAge === "" ? null : Number(form.ageRestriction.minAge),
+        maxAge: form.ageRestriction.maxAge === "" ? null : Number(form.ageRestriction.maxAge),
+      },
     });
   }
 
@@ -172,21 +185,21 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <button
-            className="mb-4 inline-flex items-center gap-2 text-xs font-black text-slate-400 transition hover:text-[#163d36]"
+            className="mb-4 inline-flex items-center gap-2 text-xs font-black text-slate-400 transition hover:text-[#171738]"
             onClick={onCancel}
             type="button"
           >
             <ArrowLeft size={15} />
             Back to events
           </button>
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#78913c]">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#7c3aed]">
             {event ? "Event details" : "Create something memorable"}
           </p>
-          <h2 className="mt-2 text-3xl font-black tracking-[-0.05em] text-[#163d36]">
+          <h2 className="mt-2 text-3xl font-black tracking-[-0.05em] text-[#171738]">
             {event ? "Edit event" : "New event"}
           </h2>
         </div>
-        <div className="flex items-center gap-2 rounded-xl bg-[#edf3e8] px-4 py-3 text-sm font-bold text-[#3d684d]">
+        <div className="flex items-center gap-2 rounded-xl bg-[#eef2ff] px-4 py-3 text-sm font-bold text-[#4f46e5]">
           <CalendarDays size={17} />
           {capacity} total seats
         </div>
@@ -216,6 +229,19 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
               required
               value={form.category}
             />
+          </Field>
+          <Field label="Currency">
+            <select
+              className={inputClass}
+              onChange={(change) => updateField("currency", change.target.value)}
+              value={form.currency}
+            >
+              {currencyCodes.map((currency) => (
+                <option key={currency} value={currency}>
+                  {currency}
+                </option>
+              ))}
+            </select>
           </Field>
           <Field className="md:col-span-2" label="Event name">
             <input
@@ -333,7 +359,7 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
             </p>
           </div>
           <button
-            className="inline-flex items-center gap-2 rounded-xl border border-[#d6e5d1] bg-[#f7faf4] px-3.5 py-2.5 text-xs font-black text-[#315d47] transition hover:bg-[#edf5e6]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#e0e7ff] bg-[#f8fafc] px-3.5 py-2.5 text-xs font-black text-[#4f46e5] transition hover:bg-[#eef2ff]"
             onClick={addTicketType}
             type="button"
           >
@@ -344,14 +370,14 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
         <div className="space-y-4">
           {form.ticketTypes.map((ticket, index) => (
             <div
-              className="rounded-2xl border border-slate-200 bg-[#fbfcfa] p-4 sm:p-5"
+              className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-4 sm:p-5"
               key={ticket.id || `new-${index}`}
             >
               <div className="mb-4 flex items-center justify-between">
                 <p className="text-xs font-black uppercase tracking-wider text-slate-500">
                   Ticket type {index + 1}
                   {ticket.sold > 0 && (
-                    <span className="ml-2 normal-case tracking-normal text-[#52735c]">
+                    <span className="ml-2 normal-case tracking-normal text-[#6366f1]">
                       · {ticket.sold} sold
                     </span>
                   )}
@@ -376,7 +402,7 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
                     value={ticket.name}
                   />
                 </Field>
-                <Field label="Price (USD)">
+                <Field label={`Price (${form.currency})`}>
                   <input
                     className={inputClass}
                     min="0"
@@ -450,6 +476,42 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
         </div>
       </section>
 
+      <section className="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7">
+        <h3 className="text-lg font-black tracking-tight text-slate-800">
+          Age requirements
+        </h3>
+        <p className="mb-5 mt-1 text-sm text-slate-500">
+          Leave both fields empty if the event has no age restriction.
+        </p>
+        <div className="grid gap-5 sm:grid-cols-2">
+          {[
+            ["minAge", "Minimum age"],
+            ["maxAge", "Maximum age"],
+          ].map(([key, label]) => (
+            <Field key={key} label={label}>
+              <input
+                className={inputClass}
+                max="120"
+                min="0"
+                onChange={(change) =>
+                  setForm((current) => ({
+                    ...current,
+                    ageRestriction: {
+                      ...current.ageRestriction,
+                      [key]: change.target.value,
+                    },
+                  }))
+                }
+                placeholder="No limit"
+                step="1"
+                type="number"
+                value={form.ageRestriction[key]}
+              />
+            </Field>
+          ))}
+        </div>
+      </section>
+
       <div className="flex flex-wrap justify-end gap-3 pb-6">
         <button
           className="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-500 transition hover:bg-slate-50"
@@ -459,7 +521,7 @@ export default function EventForm({ event, busy, onCancel, onSubmit }) {
           Discard
         </button>
         <button
-          className="inline-flex items-center gap-2 rounded-xl bg-[#163d36] px-6 py-3 text-sm font-black text-white shadow-lg shadow-[#163d36]/15 transition hover:-translate-y-0.5 hover:bg-[#20574c] disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#171738] px-6 py-3 text-sm font-black text-white shadow-lg shadow-[#171738]/15 transition hover:-translate-y-0.5 hover:bg-[#3836a8] disabled:cursor-not-allowed disabled:opacity-50"
           disabled={busy}
           type="submit"
         >
